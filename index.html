@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="berlin-tech">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Nasri | Integration Engineer - CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --glass-bg: rgba(30, 41, 59, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        [data-theme="sunny"] {
+            --bg-gradient: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fffbeb 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(217, 119, 6, 0.2);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent: #d97706;
+            --accent-glow: rgba(217, 119, 6, 0.3);
+        }
+
+        [data-theme="rainy"] {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #172554 50%, #0f172a 100%);
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(96, 165, 250, 0.2);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #60a5fa;
+            --accent-glow: rgba(96, 165, 250, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 200% 200%;
+            animation: gradientFlow 15s ease infinite;
+            color: var(--text-main);
+            font-family: var(--font-ar);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: color 0.4s ease;
+        }
+
+        body[dir="ltr"] { font-family: var(--font-en); }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar {
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        select, input, button {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        select option { background: #1e293b; color: #fff; }
+        button { cursor: pointer; font-weight: 600; }
+        button:hover {
+            background: var(--accent);
+            color: #0f172a;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .weather-pill {
+            font-size: 0.8rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+        .hero-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--text-main), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .avatar-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar-frame {
+            width: 220px; height: 220px;
+            border-radius: 32px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            box-shadow: 0 15px 35px var(--accent-glow);
+        }
+
+        .avatar-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 26px;
+            display: block;
+            background: #1e293b;
+        }
+
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+
+        .bento-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .col-8 { grid-column: span 8; }
+        .col-4 { grid-column: span 4; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+
+        @media (max-width: 850px) {
+            .hero-card { grid-template-columns: 1fr; text-align: center; }
+            .col-8, .col-4, .col-6 { grid-column: span 12; }
+            .hero-title { font-size: 2rem; }
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+        }
+
+        .timeline-item {
+            border-inline-start: 2px solid var(--accent);
+            padding-inline-start: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-date { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+        .timeline-title { font-size: 1.05rem; font-weight: 700; margin: 0.2rem 0; }
+        .timeline-list { padding-inline-start: 1.2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        .timeline-list li { margin-bottom: 0.4rem; }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            padding: 0.4rem 0.9rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+        }
+
+        .cert-box {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px dashed var(--accent);
+        }
+
+        .cert-form { display: flex; justify-content: center; gap: 10px; margin-top: 1.2rem; flex-wrap: wrap; }
+        .cert-form input { min-width: 260px; padding: 0.7rem 1.2rem; border-radius: 20px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: #fff; }
+        
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
+    </style>
+</head>
+<body dir="rtl">
+
+    <script>
+        const CONFIG = {
+            DEFAULT_CITY: "Berlin",
+            REAL_PHOTO_URL: "real-photo.jpg", 
+            AI_AVATAR_URL: "https://api.dicebear.com/9.x/avataaars/svg?seed=AbdullahNasri&backgroundColor=0f172a&clothing=blazerAndShirt&eyes=default",
+            OWNER_EMAIL: "nasri.abdullah1@outlook.de",
+            GOOGLE_DRIVE_FOLDER: "https://drive.google.com/drive/folders/YOUR_FOLDER_ID"
+        };
+    </script>
+
+    <nav class="navbar">
+        <div class="nav-group">
+            <select id="langSwitcher" onchange="switchLanguage(this.value)">
+                <option value="ar">العربية</option>
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+            </select>
+
+            <select id="themeSwitcher" onchange="applyTheme(this.value)">
+                <option value="berlin-tech">Berlin Tech (افتراضي)</option>
+                <option value="sunny">موضة الصيف (مشمس)</option>
+                <option value="rainy">أجواء برلين (ممطر)</option>
+            </select>
+        </div>
+
+        <div class="nav-group">
+            <div class="weather-pill" id="weatherDisplay">🌤️ Berlin</div>
+            <input type="text" id="cityInput" placeholder="المدينة..." style="width: 110px;">
+            <button onclick="fetchCityWeather()">بحث</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero-card">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span id="hero-status">متاح لفرص هندسة التكامل وتطوير الويب | Berlin</span>
+                </div>
+                <h1 class="hero-title" id="hero-name">عبد الله نصري</h1>
+                <p class="hero-subtitle" id="hero-role">مهندس تكامل أنظمة ومطور برمجيات</p>
+                
+                <div class="skill-tags" style="margin-bottom: 1.5rem;">
+                    <span class="skill-tag">📍 Lilli-Henoch-Str. 19, D-10405 Berlin</span>
+                    <span class="skill-tag">📞 +49 1521 4909398</span>
+                    <span class="skill-tag">✉️ nasri.abdullah1@outlook.de</span>
+                </div>
+            </div>
+
+            <div class="avatar-wrapper">
+                <div class="avatar-frame">
+                    <img id="profilePicture" src="" alt="Abdullah Nasri" onerror="this.src=CONFIG.AI_AVATAR_URL">
+                </div>
+                <button onclick="toggleAvatarMode()" id="togglePhotoBtn">🤖 تبديل الصورة</button>
+            </div>
+        </section>
+
+        <!-- ================= العربية ================= -->
+        <div id="sec-ar" class="lang-section active">
+            <div class="bento-grid">
+                <div class="bento-card col-8">
+                    <h2>💼 المسار المهني</h2>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023 – حتى الآن</div>
+                        <div class="timeline-title">برلين — توجيه مهني وتعلم ذاتي في دعم IT وتكامل الأنظمة</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2018 – 2022</div>
+                        <div class="timeline-title">plista GmbH، برلين — مهندس تكامل مساعد (Junior Integration Engineer)</div>
+                        <ul class="timeline-list">
+                            <li>إنشاء وتخصيص الأدوات (Widgets) باستخدام TypeScript, Angular, SQL, HTML, CSS و JavaScript.</li>
+                            <li>دعم فني للناشرين واستكشاف الأخطاء وإصلاحها بالتعاون مع فريق Jira.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2014 – 2015</div>
+                        <div class="timeline-title">جامعة دمشق — فني مختبر فيزياء</div>
+                    </div>
+                </div>
+
+                <div class="bento-card col-4">
+                    <h2>👤 البيانات الشخصية</h2>
+                    <ul class="timeline-list" style="list-style: none; padding: 0;">
+                        <li><strong>تاريخ الميلاد:</strong> 21.01.1991</li>
+                        <li><strong>مكان الميلاد:</strong> الرياض</li>
+                        <li><strong>الجنسية:</strong> سوري</li>
+                        <li><strong>الحالة الاجتماعية:</strong> أعزب</li>
+                        <li><strong>الطول:</strong> 165 سم</li>
+                    </ul>
+                    <h2 style="margin-top: 1.5rem;">🌍 اللغات</h2>
+                    <div class="skill-tags">
+                        <span class="skill-tag">العربية (الأم)</span>
+                        <span class="skill-tag">الإنجليزية (ممتاز جداً)</span>
+                        <span class="skill-tag">الألمانية (B2)</span>
+                    </div>
+                </div>
+
+                <div class="bento-card col-6">
+                    <h2>🎓 التعليم</h2>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2016 – 2017</div>
+                        <div class="timeline-title">DCI برلين — مطور ويب (Web Developer)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2009 – 2013</div>
+                        <div class="timeline-title">جامعة دمشق — بكالوريوس فيزياء (GPA 2.9)</div>
+                    </div>
+                </div>
+
+                <div class="bento-card col-6">
+                    <h2>⚡ المهارات التقنية</h2>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">SQL / MySQL</span>
+                        <span class="skill-tag">Jira & GitLab</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= الألمانية ================= -->
+        <div id="sec-de" class="lang-section">
+            <div class="bento-grid">
+                <div class="bento-card col-8">
+                    <h2>💼 Beruflicher Werdegang</h2>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2018 – 2022</div>
+                        <div class="timeline-title">plista GmbH, Berlin – Junior Integrationsingenieur</div>
+                    </div>
+                </div>
+                <div class="bento-card col-4">
+                    <h2>👤 Persönliche Angaben</h2>
+                    <ul class="timeline-list" style="list-style: none; padding: 0;">
+                        <li><strong>Geburtsjahr:</strong> 21.01.1991</li>
+                        <li><strong>Staatsangehörigkeit:</strong> Syrer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= الإنجليزية ================= -->
+        <div id="sec-en" class="lang-section">
+            <div class="bento-grid">
+                <div class="bento-card col-8">
+                    <h2>💼 Professional Experience</h2>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2018 – 2022</div>
+                        <div class="timeline-title">Plista GmbH, Berlin – Junior Integration Engineer</div>
+                    </div>
+                </div>
+                <div class="bento-card col-4">
+                    <h2>👤 Personal Details</h2>
+                    <ul class="timeline-list" style="list-style: none; padding: 0;">
+                        <li><strong>Year of birth:</strong> 21.01.1991</li>
+                        <li><strong>Nationality:</strong> Syrian</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card col-12 cert-box" style="margin-top: 2rem;">
+            <h2>🔐 طلب ملفات الشهادات الرسمية (PDF)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">أدخل بريدك الإلكتروني للحصول على رابط Google Drive:</p>
+            <form class="cert-form" onsubmit="handleCertificateRequest(event)">
+                <input type="email" id="requesterEmail" required placeholder="أدخل بريدك الإلكتروني...">
+                <button type="submit">إرسال الطلب 📩</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let showingRealPhoto = true;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('profilePicture').src = CONFIG.REAL_PHOTO_URL;
+            fetchCityWeather(CONFIG.DEFAULT_CITY);
+        });
+
+        function toggleAvatarMode() {
+            showingRealPhoto = !showingRealPhoto;
+            const imgEl = document.getElementById('profilePicture');
+            const btnEl = document.getElementById('togglePhotoBtn');
+            imgEl.src = showingRealPhoto ? CONFIG.REAL_PHOTO_URL : CONFIG.AI_AVATAR_URL;
+            btnEl.textContent = showingRealPhoto ? "🤖 تبديل الصورة" : "👤 صورتي الحقيقية";
+        }
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('.lang-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('sec-' + lang).classList.add('active');
+            document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', lang);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        async function fetchCityWeather() {
+            const city = document.getElementById('cityInput').value.trim() || CONFIG.DEFAULT_CITY;
+            try {
+                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+                const geoData = await geoRes.json();
+                if (!geoData.results) return;
+                const { latitude, longitude, name } = geoData.results[0];
+
+                const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
+                const weatherData = await weatherRes.json();
+                const temp = Math.round(weatherData.current_weather.temperature);
+                
+                document.getElementById('weatherDisplay').textContent = `🌤️ ${name}: ${temp}°C`;
+            } catch (e) {
+                document.getElementById('weatherDisplay').textContent = `🌤️ ${city}`;
+            }
+        }
+
+        function handleCertificateRequest(e) {
+            e.preventDefault();
+            const visitorEmail = document.getElementById('requesterEmail').value;
+            window.location.href = `mailto:${CONFIG.OWNER_EMAIL}?subject=طلب الشهادات من ${visitorEmail}&body=يرغب الزائر بالوصول للشهادات.`;
+        }
+    </script>
+</body>
+</html>
