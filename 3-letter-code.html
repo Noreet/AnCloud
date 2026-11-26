@@ -1,0 +1,984 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Geography & Airports Challenge</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #10b981;
+            --error: #ef4444;
+            --partial: #f59e0b;
+            --header-bg: #1e293b;
+            --header-text: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --border-color: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --header-bg: #020617;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="emerald"] {
+            --bg-color: #ecfdf5;
+            --card-bg: #ffffff;
+            --text-color: #064e3b;
+            --border-color: #a7f3d0;
+            --primary: #059669;
+            --primary-hover: #047857;
+            --header-bg: #064e3b;
+        }
+
+        [data-theme="sunset"] {
+            --bg-color: #fff7ed;
+            --card-bg: #ffffff;
+            --text-color: #431407;
+            --border-color: #fed7aa;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --header-bg: #7c2d12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 50px;
+        }
+
+        /* Signature AN */
+        .signature {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            user-select: none;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            padding-right: 45px;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .top-controls select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        .control-group select, .control-group input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover { background-color: #059669; }
+
+        /* Table Area */
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [dir="rtl"] th, [dir="rtl"] td {
+            text-align: right;
+        }
+
+        th {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-theme="dark"] tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .nr-cell {
+            font-weight: bold;
+            width: 50px;
+            text-align: center !important;
+        }
+
+        .game-input, .game-select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .game-input:focus, .game-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-group-voice {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .mic-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .mic-btn.listening {
+            background-color: var(--error);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Validation States */
+        .correct {
+            border-color: var(--success) !important;
+            background-color: rgba(16, 185, 129, 0.15) !important;
+            color: var(--text-color) !important;
+            font-weight: bold;
+        }
+
+        .wrong {
+            border-color: var(--error) !important;
+            background-color: rgba(239, 68, 68, 0.15) !important;
+        }
+
+        .partial-correct {
+            border-color: var(--success) !important;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            display: block;
+            font-size: 0.75rem;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .hint-wrong { color: var(--error); }
+        .hint-partial { color: var(--partial); }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .score-display {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .batch-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.2rem; }
+            .control-panel { grid-template-columns: 1fr; }
+            .action-bar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signature">AN</div>
+
+    <header>
+        <h1 id="ui-title">European Geography & Airports Challenge</h1>
+        <div class="top-controls">
+            <select id="lang-select" aria-label="Language">
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="ar">Arabic</option>
+            </select>
+            <select id="theme-select" aria-label="Theme">
+                <option value="light">Modern Light</option>
+                <option value="dark">Midnight Dark</option>
+                <option value="emerald">Emerald Green</option>
+                <option value="sunset">Warm Sunset</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Settings Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <label id="lbl-difficulty" for="difficulty">Difficulty / Play Mode</label>
+                <select id="difficulty">
+                    <option value="1" id="opt-lvl1">Level 1: Hide 1 (Dropdown)</option>
+                    <option value="2" id="opt-lvl2">Level 2: Hide 2 (Dropdown)</option>
+                    <option value="3" id="opt-lvl3">Level 3: Hide 2 (Type Answer)</option>
+                    <option value="4" id="opt-lvl4">Level 4: Hide All 3 (Memory Order)</option>
+                    <option value="voice" id="opt-voice">Voice Mode: Speak Airport Code (ICAO/NATO)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label id="lbl-mode" for="order-mode">Order & Range Mode</label>
+                <select id="order-mode">
+                    <option value="sequential" id="opt-seq">Sequential (By Number)</option>
+                    <option value="random" id="opt-rnd">Random Selection</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="group-selector-container">
+                <label id="lbl-batch" for="batch-select">Select Group (5 Rows)</label>
+                <select id="batch-select"></select>
+            </div>
+
+            <div class="control-group" id="random-count-container" style="display: none;">
+                <label id="lbl-count" for="random-count">Number of Countries (5 - 47)</label>
+                <input type="number" id="random-count" min="5" max="47" value="5">
+            </div>
+
+            <div class="control-group" style="justify-content: flex-end;">
+                <button class="btn" id="btn-start">Start / Reset Game</button>
+            </div>
+        </div>
+
+        <!-- Game Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="nr-cell">#</th>
+                        <th id="th-country">Country</th>
+                        <th id="th-capital">Capital City</th>
+                        <th id="th-iata">Capital Airport Code(s)</th>
+                    </tr>
+                </thead>
+                <tbody id="game-tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+            <div class="score-display" id="score-box">Score: 0 / 0</div>
+            <div class="batch-controls">
+                <button class="btn btn-success" id="btn-check">Check Answers</button>
+                <button class="btn" id="btn-next" style="display: none;">Next 5 Rows ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const countriesData = [
+            { nr: 1, en: "Russia", de: "Russland", ar: "روسيا", cap: "Moscow", codes: ["DME", "SVO", "VKO"] },
+            { nr: 2, en: "Finland", de: "Finnland", ar: "فنلندا", cap: "Helsinki", codes: ["HEL"] },
+            { nr: 3, en: "Estonia", de: "Estland", ar: "إستونيا", cap: "Tallinn", codes: ["TLL"] },
+            { nr: 4, en: "Belarus", de: "Weißrussland", ar: "بيلاروسيا", cap: "Minsk", codes: ["MSQ"] },
+            { nr: 5, en: "Latvia", de: "Lettland", ar: "لاتفيا", cap: "Riga", codes: ["RIX"] },
+            { nr: 6, en: "Lithuania", de: "Litauen", ar: "ليتوانيا", cap: "Vilnius", codes: ["VNO"] },
+            { nr: 7, en: "Ukraine", de: "Ukraine", ar: "أوكرانيا", cap: "Kyiv", codes: ["KBP", "IEV"] },
+            { nr: 8, en: "Moldova", de: "Moldawien", ar: "مولدوفا", cap: "Chisinau", codes: ["RMO"] },
+            { nr: 9, en: "Norway", de: "Norwegen", ar: "النرويج", cap: "Oslo", codes: ["OSL"] },
+            { nr: 10, en: "Sweden", de: "Schweden", ar: "السويد", cap: "Stockholm", codes: ["ARN", "BMA"] },
+            { nr: 11, en: "Denmark", de: "Dänemark", ar: "الدنمارك", cap: "Copenhagen", codes: ["CPH"] },
+            { nr: 12, en: "Poland", de: "Polen", ar: "بولندا", cap: "Warsaw", codes: ["WAW", "WMI"] },
+            { nr: 13, en: "Czech Republic", de: "Tschechien", ar: "التشيك", cap: "Prague", codes: ["PRG"] },
+            { nr: 14, en: "Slovakia", de: "Slowakei", ar: "سلوفاكيا", cap: "Bratislava", codes: ["BTS"] },
+            { nr: 15, en: "Romania", de: "Rumänien", ar: "رومانيا", cap: "Bucharest", codes: ["OTP", "BBU"] },
+            { nr: 16, en: "Bulgaria", de: "Bulgarien", ar: "بلغاريا", cap: "Sofia", codes: ["SOF"] },
+            { nr: 17, en: "Turkey", de: "Türkei", ar: "تركيا", cap: "Ankara", codes: ["ESB"] },
+            { nr: 18, en: "Cyprus", de: "Zypern", ar: "قبرص", cap: "Nicosia", codes: ["LCA"] },
+            { nr: 19, en: "Germany", de: "Deutschland", ar: "ألمانيا", cap: "Berlin", codes: ["BER"] },
+            { nr: 20, en: "Austria", de: "Österreich", ar: "النمسا", cap: "Vienna", codes: ["VIE"] },
+            { nr: 21, en: "Hungary", de: "Ungarn", ar: "المجر", cap: "Budapest", codes: ["BUD"] },
+            { nr: 22, en: "Serbia", de: "Serbien", ar: "صربيا", cap: "Belgrade", codes: ["BEG"] },
+            { nr: 23, en: "Kosovo", de: "Kosovo", ar: "كوسوفو", cap: "Pristina", codes: ["PRN"] },
+            { nr: 24, en: "North Macedonia", de: "Nordmazedonien", ar: "مقدونيا الشمالية", cap: "Skopje", codes: ["SKP"] },
+            { nr: 25, en: "Greece", de: "Griechenland", ar: "اليونان", cap: "Athens", codes: ["ATH"] },
+            { nr: 26, en: "Slovenia", de: "Slowenien", ar: "سلوفينيا", cap: "Ljubljana", codes: ["LJU"] },
+            { nr: 27, en: "Croatia", de: "Kroatien", ar: "كرواتيا", cap: "Zagreb", codes: ["ZAG"] },
+            { nr: 28, en: "Bosnia and Herzegovina", de: "Bosnien und Herzegowina", ar: "البوسنة والهرسك", cap: "Sarajevo", codes: ["SJJ"] },
+            { nr: 29, en: "Montenegro", de: "Montenegro", ar: "الجبل الأسود", cap: "Podgorica", codes: ["TGD"] },
+            { nr: 30, en: "Albania", de: "Albanien", ar: "ألبانيا", cap: "Tirana", codes: ["TIA"] },
+            { nr: 31, en: "Iceland", de: "Island", ar: "آيسلندا", cap: "Reykjavik", codes: ["KEF", "RKV"] },
+            { nr: 32, en: "Netherlands", de: "Niederlande", ar: "هولندا", cap: "Amsterdam", codes: ["AMS"] },
+            { nr: 33, en: "Belgium", de: "Belgien", ar: "بلجيكا", cap: "Brussels", codes: ["BRU", "CRL"] },
+            { nr: 34, en: "Switzerland", de: "Schweiz", ar: "سويسرا", cap: "Bern", codes: ["BRN"] },
+            { nr: 35, en: "San Marino", de: "San Marino", ar: "سان مارينو", cap: "San Marino", codes: ["RMI"] },
+            { nr: 36, en: "Italy", de: "Italien", ar: "إيطاليا", cap: "Rome", codes: ["FCO", "CIA"] },
+            { nr: 37, en: "Vatican City", de: "Vatikanstadt", ar: "الفاتيكان", cap: "Vatican", codes: ["FCO"] },
+            { nr: 38, en: "Malta", de: "Malta", ar: "مالطا", cap: "Valletta", codes: ["MLA"] },
+            { nr: 39, en: "Ireland", de: "Irland", ar: "إيرلندا", cap: "Dublin", codes: ["DUB"] },
+            { nr: 40, en: "United Kingdom", de: "Vereinigtes Königreich", ar: "المملكة المتحدة", cap: "London", codes: ["LHR", "LGW", "STN", "LTN", "LCY"] },
+            { nr: 41, en: "Luxembourg", de: "Luxemburg", ar: "لوكسمبورغ", cap: "Luxembourg", codes: ["LUX"] },
+            { nr: 42, en: "Liechtenstein", de: "Liechtenstein", ar: "ليختنشتاين", cap: "Vaduz", codes: ["ZRH"] },
+            { nr: 43, en: "France", de: "Frankreich", ar: "فرنسا", cap: "Paris", codes: ["CDG", "ORY"] },
+            { nr: 44, en: "Monaco", de: "Monaco", ar: "موناكو", cap: "Monaco", codes: ["NCE"] },
+            { nr: 45, en: "Andorra", de: "Andorra", ar: "أندورا", cap: "Andorra la Vella", codes: ["LEU"] },
+            { nr: 46, en: "Portugal", de: "Portugal", ar: "البرتغال", cap: "Lisbon", codes: ["LIS"] },
+            { nr: 47, en: "Spain", de: "Spanien", ar: "إسبانيا", cap: "Madrid", codes: ["MAD"] }
+        ];
+
+        // Comprehensive ICAO / NATO Phonetic Alphabet mapping
+        const icaoAlphabet = {
+            "alfa": "A", "alpha": "A",
+            "bravo": "B",
+            "charlie": "C",
+            "delta": "D",
+            "echo": "E",
+            "foxtrot": "F",
+            "golf": "G",
+            "hotel": "H",
+            "india": "I",
+            "juliett": "J", "juliet": "J",
+            "kilo": "K",
+            "lima": "L",
+            "mike": "M",
+            "november": "N",
+            "oscar": "O",
+            "papa": "P",
+            "quebec": "Q",
+            "romeo": "R",
+            "sierra": "S",
+            "tango": "T",
+            "uniform": "U",
+            "victor": "V",
+            "whiskey": "W", "whisky": "W",
+            "x-ray": "X", "xray": "X",
+            "yankee": "Y",
+            "zulu": "Z",
+            // Numbers support just in case
+            "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", 
+            "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9"
+        };
+
+        const i18n = {
+            en: {
+                title: "European Geography & Airports Challenge",
+                difficulty: "Difficulty / Play Mode",
+                lvl1: "Level 1: Hide 1 (Dropdown)",
+                lvl2: "Level 2: Hide 2 (Dropdown)",
+                lvl3: "Level 3: Hide 2 (Type Answer)",
+                lvl4: "Level 4: Hide All 3 (Memory Order)",
+                voice: "Voice Mode: Speak Airport Code (ICAO/NATO)",
+                mode: "Order & Range Mode",
+                seq: "Sequential (By Number)",
+                rnd: "Random Selection",
+                batch: "Select Range",
+                allRows: "All Countries (1 - 47)",
+                groupPrefix: "Rows",
+                count: "Number of Countries (5 - 47)",
+                start: "Start / Reset Game",
+                country: "Country",
+                capital: "Capital City",
+                iata: "Capital Airport Code(s)",
+                check: "Check Answers",
+                next: "Next 5 Rows ➔",
+                score: "Score",
+                selectPlaceholder: "-- Choose --",
+                typePlaceholder: "Type here...",
+                voicePlaceholder: "Click mic & speak ICAO...",
+                micBtn: "🎙️ Speak",
+                multiHint: "1 of {total} codes matched! All: {all}",
+                correctIs: "Correct: "
+            },
+            de: {
+                title: "Europäische Geographie & Flughäfen Quiz",
+                difficulty: "Schwierigkeitsgrad / Modus",
+                lvl1: "Stufe 1: 1 Versteckt (Dropdown)",
+                lvl2: "Stufe 2: 2 Versteckt (Dropdown)",
+                lvl3: "Stufe 3: 2 Versteckt (Text eingeben)",
+                lvl4: "Stufe 4: Alle 3 Versteckt (Reihenfolge)",
+                voice: "Sprachmodus: Flughafen-Code (ICAO/NATO)",
+                mode: "Reihenfolge & Auswahl",
+                seq: "Nach Nummer (Sequenziell)",
+                rnd: "Zufällige Auswahl",
+                batch: "Bereich wählen",
+                allRows: "Alle Länder (1 - 47)",
+                groupPrefix: "Zeilen",
+                count: "Anzahl der Länder (5 - 47)",
+                start: "Spiel starten / Zurücksetzen",
+                country: "Land",
+                capital: "Hauptstadt",
+                iata: "Flughafencode(s) der Hauptstadt",
+                check: "Antworten prüfen",
+                next: "Nächste 5 Zeilen ➔",
+                score: "Punktestand",
+                selectPlaceholder: "-- Wählen --",
+                typePlaceholder: "Hier eingeben...",
+                voicePlaceholder: "Mic klicken & ICAO...",
+                micBtn: "🎙️ Sprechen",
+                multiHint: "1 von {total} Codes! Alle: {all}",
+                correctIs: "Richtig: "
+            },
+            ar: {
+                title: "تحدي دول وعواصم ومطارات أوروبا",
+                difficulty: "درجة الصعوبة / نمط اللعب",
+                lvl1: "المستوى 1: إخفاء 1 (قائمة خيارات)",
+                lvl2: "المستوى 2: إخفاء 2 (قائمة خيارات)",
+                lvl3: "المستوى 3: إخفاء 2 (كتابة يدوية)",
+                lvl4: "المستوى 4: إخفاء السطر بالكامل (حفظ الترتيب)",
+                voice: "النمط الصوتي: نطق رمز المطار (الناتو/الآيكاو)",
+                mode: "نظام الترتيب والعدد",
+                seq: "حسب ترتيب الأرقام",
+                rnd: "تشكيلة عشوائية",
+                batch: "اختر المجموعة",
+                allRows: "القائمة كاملة (1 - 47)",
+                groupPrefix: "الأسطر",
+                count: "عدد الدول (من 5 إلى 47)",
+                start: "بدء / إعادة اللعبة",
+                country: "الدولة",
+                capital: "العاصمة",
+                iata: "رمز مطار العاصمة",
+                check: "تحقق من الإجابات",
+                next: "الـ 5 أسطر التالية ➔",
+                score: "النتيجة",
+                selectPlaceholder: "-- اختر --",
+                typePlaceholder: "اكتب هنا...",
+                voicePlaceholder: "انقر الميكروفون وتكلم...",
+                micBtn: "🎙️ تحدث",
+                multiHint: "تمت مطابقة 1 من {total} رموز! الكل: {all}",
+                correctIs: "الصحيح: "
+            }
+        };
+
+        let currentLang = 'en';
+        let activeRows = [];
+
+        const langSelect = document.getElementById('lang-select');
+        const themeSelect = document.getElementById('theme-select');
+        const difficultySelect = document.getElementById('difficulty');
+        const orderModeSelect = document.getElementById('order-mode');
+        const batchSelect = document.getElementById('batch-select');
+        const randomCountInput = document.getElementById('random-count');
+        const groupContainer = document.getElementById('group-selector-container');
+        const randomContainer = document.getElementById('random-count-container');
+        const tbody = document.getElementById('game-tbody');
+        const btnStart = document.getElementById('btn-start');
+        const btnCheck = document.getElementById('btn-check');
+        const btnNext = document.getElementById('btn-next');
+        const scoreBox = document.getElementById('score-box');
+
+        function populateBatches() {
+            const t = i18n[currentLang];
+            const prevVal = batchSelect.value;
+            batchSelect.innerHTML = '';
+
+            const allOpt = document.createElement('option');
+            allOpt.value = 'all';
+            allOpt.textContent = t.allRows;
+            batchSelect.appendChild(allOpt);
+
+            for (let i = 0; i < countriesData.length; i += 5) {
+                const start = i + 1;
+                const end = Math.min(i + 5, countriesData.length);
+                const opt = document.createElement('option');
+                opt.value = `${i}-${end}`;
+                opt.textContent = `${t.groupPrefix} (${start} - ${end})`;
+                batchSelect.appendChild(opt);
+            }
+
+            if (prevVal) batchSelect.value = prevVal;
+            else batchSelect.value = '0-5';
+        }
+
+        function updateLanguage() {
+            currentLang = langSelect.value;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            const t = i18n[currentLang];
+
+            document.getElementById('ui-title').textContent = t.title;
+            document.getElementById('lbl-difficulty').textContent = t.difficulty;
+            document.getElementById('opt-lvl1').textContent = t.lvl1;
+            document.getElementById('opt-lvl2').textContent = t.lvl2;
+            document.getElementById('opt-lvl3').textContent = t.lvl3;
+            document.getElementById('opt-lvl4').textContent = t.lvl4;
+            document.getElementById('opt-voice').textContent = t.voice;
+            document.getElementById('lbl-mode').textContent = t.mode;
+            document.getElementById('opt-seq').textContent = t.seq;
+            document.getElementById('opt-rnd').textContent = t.rnd;
+            document.getElementById('lbl-batch').textContent = t.batch;
+            document.getElementById('lbl-count').textContent = t.count;
+            btnStart.textContent = t.start;
+            document.getElementById('th-country').textContent = t.country;
+            document.getElementById('th-capital').textContent = t.capital;
+            document.getElementById('th-iata').textContent = t.iata;
+            btnCheck.textContent = t.check;
+            btnNext.textContent = t.next;
+
+            populateBatches();
+            initGame();
+        }
+
+        themeSelect.addEventListener('change', (e) => {
+            document.documentElement.setAttribute('data-theme', e.target.value);
+        });
+
+        orderModeSelect.addEventListener('change', () => {
+            if (orderModeSelect.value === 'sequential') {
+                groupContainer.style.display = 'flex';
+                randomContainer.style.display = 'none';
+            } else {
+                groupContainer.style.display = 'none';
+                randomContainer.style.display = 'flex';
+            }
+            initGame();
+        });
+
+        langSelect.addEventListener('change', updateLanguage);
+        difficultySelect.addEventListener('change', initGame);
+        batchSelect.addEventListener('change', initGame);
+        btnStart.addEventListener('click', initGame);
+
+        btnNext.addEventListener('click', () => {
+            const currentVal = batchSelect.value;
+            if (currentVal !== 'all') {
+                const parts = currentVal.split('-').map(Number);
+                const nextStart = parts[1];
+                if (nextStart < countriesData.length) {
+                    const nextEnd = Math.min(nextStart + 5, countriesData.length);
+                    batchSelect.value = `${nextStart}-${nextEnd}`;
+                    initGame();
+                }
+            }
+        });
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function generateOptions(correctVal, type) {
+            let pool = [];
+            if (type === 'country') {
+                pool = countriesData.map(c => c[currentLang]);
+            } else if (type === 'capital') {
+                pool = countriesData.map(c => c.cap);
+            } else if (type === 'code') {
+                pool = countriesData.map(c => c.codes.join(', '));
+            }
+            pool = [...new Set(pool)].filter(item => item !== correctVal);
+            const distractors = shuffle(pool).slice(0, 3);
+            return shuffle([correctVal, ...distractors]);
+        }
+
+        // Extended Speech Recognition with Increased Timeout and ICAO/NATO Support
+        function startVoiceRecognition(inputElement, micBtn) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Speech recognition is not supported in this browser. Please use Chrome or Edge.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = true; // Show live transcription
+            recognition.maxAlternatives = 1;
+            
+            // Note: Continuous allows longer speaking time for multiple airports/codes
+            recognition.continuous = true; 
+
+            micBtn.classList.add('listening');
+            micBtn.textContent = "👂 Listening...";
+
+            let finalTranscript = "";
+
+            recognition.onresult = (event) => {
+                let interimTranscript = "";
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript + " ";
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+
+                // Process spoken text against ICAO / NATO alphabet
+                const words = (finalTranscript + interimTranscript).toLowerCase().split(/[\s,]+/);
+                let translatedLetters = "";
+                
+                words.forEach(word => {
+                    if (icaoAlphabet[word]) {
+                        translatedLetters += icaoAlphabet[word];
+                    } else if (word.length === 1 && word.match(/[a-z]/)) {
+                        translatedLetters += word.toUpperCase();
+                    }
+                });
+
+                if (translatedLetters) {
+                    inputElement.value = translatedLetters;
+                } else if (finalTranscript.trim()) {
+                    inputElement.value = finalTranscript.trim().toUpperCase();
+                }
+            };
+
+            recognition.onerror = () => {
+                micBtn.classList.remove('listening');
+                micBtn.textContent = i18n[currentLang].micBtn;
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('listening');
+                micBtn.textContent = i18n[currentLang].micBtn;
+            };
+
+            recognition.start();
+
+            // Auto stop after 15 seconds to allow ample time for multiple codes/airports
+            setTimeout(() => {
+                try {
+                    recognition.stop();
+                } catch(e) {}
+            }, 15000);
+        }
+
+        function initGame() {
+            const levelVal = difficultySelect.value;
+            const isVoiceMode = (levelVal === 'voice');
+            const level = isVoiceMode ? 3 : parseInt(levelVal);
+            const mode = orderModeSelect.value;
+            const t = i18n[currentLang];
+
+            if (mode === 'sequential') {
+                const val = batchSelect.value;
+                if (val === 'all') {
+                    activeRows = [...countriesData];
+                    btnNext.style.display = 'none';
+                } else {
+                    const [start, end] = val.split('-').map(Number);
+                    activeRows = countriesData.slice(start, end);
+                    btnNext.style.display = end < countriesData.length ? 'inline-block' : 'none';
+                }
+            } else {
+                let count = parseInt(randomCountInput.value) || 5;
+                count = Math.max(5, Math.min(47, count));
+                randomCountInput.value = count;
+                activeRows = shuffle(countriesData).slice(0, count);
+                btnNext.style.display = 'none';
+            }
+
+            tbody.innerHTML = '';
+            let totalQuestions = 0;
+
+            activeRows.forEach((row) => {
+                const tr = document.createElement('tr');
+                
+                let hiddenCols = [];
+                if (isVoiceMode) {
+                    hiddenCols = [2];
+                } else if (level === 1) {
+                    hiddenCols = [Math.floor(Math.random() * 3)];
+                } else if (level === 2 || level === 3) {
+                    hiddenCols = shuffle([0, 1, 2]).slice(0, 2);
+                } else if (level === 4) {
+                    hiddenCols = [0, 1, 2];
+                }
+
+                totalQuestions += hiddenCols.length;
+
+                const tdNr = document.createElement('td');
+                tdNr.className = 'nr-cell';
+                tdNr.textContent = row.nr;
+                tr.appendChild(tdNr);
+
+                const cols = [
+                    { type: 'country', val: row[currentLang] },
+                    { type: 'capital', val: row.cap },
+                    { type: 'code', val: row.codes.join(', '), rawCodes: row.codes }
+                ];
+
+                cols.forEach((col, idx) => {
+                    const td = document.createElement('td');
+                    if (!hiddenCols.includes(idx)) {
+                        td.textContent = col.val;
+                        td.style.fontWeight = '600';
+                    } else {
+                        if ((level === 1 || level === 2) && !isVoiceMode) {
+                            const sel = document.createElement('select');
+                            sel.className = 'game-select';
+                            sel.dataset.type = col.type;
+                            sel.dataset.answer = col.val;
+
+                            const defaultOpt = document.createElement('option');
+                            defaultOpt.value = '';
+                            defaultOpt.textContent = t.selectPlaceholder;
+                            sel.appendChild(defaultOpt);
+
+                            const opts = generateOptions(col.val, col.type);
+                            opts.forEach(o => {
+                                const optEl = document.createElement('option');
+                                optEl.value = o;
+                                optEl.textContent = o;
+                                sel.appendChild(optEl);
+                            });
+                            td.appendChild(sel);
+                        } else {
+                            if (isVoiceMode && idx === 2) {
+                                const groupDiv = document.createElement('div');
+                                groupDiv.className = 'input-group-voice';
+
+                                const inp = document.createElement('input');
+                                inp.type = 'text';
+                                inp.className = 'game-input';
+                                inp.placeholder = t.voicePlaceholder;
+                                inp.dataset.type = col.type;
+                                inp.dataset.answer = col.val;
+                                if (col.rawCodes) {
+                                    inp.dataset.codes = JSON.stringify(col.rawCodes);
+                                }
+
+                                const micBtn = document.createElement('button');
+                                micBtn.type = 'button';
+                                micBtn.className = 'mic-btn';
+                                micBtn.textContent = t.micBtn;
+                                micBtn.addEventListener('click', () => startVoiceRecognition(inp, micBtn));
+
+                                groupDiv.appendChild(inp);
+                                groupDiv.appendChild(micBtn);
+                                td.appendChild(groupDiv);
+                            } else {
+                                const inp = document.createElement('input');
+                                inp.type = 'text';
+                                inp.className = 'game-input';
+                                inp.placeholder = t.typePlaceholder;
+                                inp.dataset.type = col.type;
+                                inp.dataset.answer = col.val;
+                                if (col.rawCodes) {
+                                    inp.dataset.codes = JSON.stringify(col.rawCodes);
+                                }
+                                td.appendChild(inp);
+                            }
+                        }
+                    }
+                    tr.appendChild(td);
+                });
+
+                tbody.appendChild(tr);
+            });
+
+            scoreBox.textContent = `${t.score}: 0 / ${totalQuestions}`;
+        }
+
+        function normalize(str) {
+            return str.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        btnCheck.addEventListener('click', () => {
+            const t = i18n[currentLang];
+            const inputs = tbody.querySelectorAll('.game-select, .game-input');
+            let score = 0;
+
+            tbody.querySelectorAll('.hint-text').forEach(el => el.remove());
+
+            inputs.forEach(el => {
+                el.classList.remove('correct', 'wrong', 'partial-correct');
+                el.style.background = '';
+
+                const userVal = el.value.trim();
+                const correctVal = el.dataset.answer;
+                const type = el.dataset.type;
+
+                if (el.tagName === 'SELECT') {
+                    if (userVal === correctVal) {
+                        el.classList.add('correct');
+                        score++;
+                    } else {
+                        el.classList.add('wrong');
+                        addHint(el, `${t.correctIs}${correctVal}`, 'hint-wrong');
+                    }
+                } else {
+                    if (type === 'code') {
+                        const validCodes = JSON.parse(el.dataset.codes);
+                        const userCodes = userVal.toUpperCase().split(/[\s,]+/).filter(Boolean);
+                        const matched = validCodes.filter(c => userCodes.includes(c));
+
+                        if (matched.length > 0 && userCodes.every(uc => validCodes.includes(uc))) {
+                            score++;
+                            if (matched.length < validCodes.length) {
+                                const percentage = Math.round((matched.length / validCodes.length) * 100);
+                                el.classList.add('partial-correct');
+                                el.style.background = `linear-gradient(90deg, rgba(16, 185, 129, 0.35) ${percentage}%, var(--bg-color) ${percentage}%)`;
+                                const hintMsg = t.multiHint
+                                    .replace('{total}', validCodes.length)
+                                    .replace('{all}', validCodes.join(', '));
+                                addHint(el, hintMsg, 'hint-partial');
+                            } else {
+                                el.classList.add('correct');
+                            }
+                        } else {
+                            el.classList.add('wrong');
+                            addHint(el, `${t.correctIs}${validCodes.join(', ')}`, 'hint-wrong');
+                        }
+                    } else {
+                        if (userVal !== '' && normalize(userVal) === normalize(correctVal)) {
+                            el.classList.add('correct');
+                            score++;
+                        } else {
+                            el.classList.add('wrong');
+                            addHint(el, `${t.correctIs}${correctVal}`, 'hint-wrong');
+                        }
+                    }
+                }
+            });
+
+            scoreBox.textContent = `${t.score}: ${score} / ${inputs.length}`;
+        });
+
+        function addHint(element, text, className) {
+            const span = document.createElement('span');
+            span.className = `hint-text ${className}`;
+            span.textContent = text;
+            element.parentElement.appendChild(span);
+        }
+
+        populateBatches();
+        initGame();
+    </script>
+</body>
+</html>
+
