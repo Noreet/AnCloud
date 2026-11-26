@@ -1,0 +1,691 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Load & Trim Sheet 30967A A319-100 (Left Side)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Courier+Prime:wght@700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    color: #2c4c3b;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .sheet-left {
+    width: 690px;
+    background-color: #e8ede6;
+    border: 2px solid #2c4c3b;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .ldm-box {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ldm-box span {
+    border: 1px solid #2c4c3b;
+    padding: 1px 4px;
+    background: #fff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    table-layout: fixed;
+  }
+
+  th, td {
+    border: 1px solid #2c4c3b;
+    padding: 2px 3px;
+    font-size: 11px;
+    vertical-align: middle;
+    position: relative;
+  }
+
+  .label-tiny {
+    font-size: 9px;
+    display: block;
+    line-height: 1;
+    margin-bottom: 2px;
+    font-weight: normal;
+  }
+
+  .label-bold {
+    font-weight: bold;
+    font-size: 11px;
+  }
+
+  .bg-tinted {
+    background-color: #d3dfd4;
+  }
+
+  input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: #b71c1c;
+    text-align: center;
+    outline: none;
+  }
+
+  input:focus {
+    background-color: rgba(255, 255, 150, 0.7);
+  }
+
+  input[readonly] {
+    color: #0b3d91;
+    cursor: default;
+  }
+
+  .text-left { text-align: left; padding-left: 4px; }
+  .text-center { text-align: center; }
+
+  .arrow-right::after {
+    content: "➔";
+    float: right;
+    font-size: 10px;
+  }
+
+  .dest-vertical input {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    width: 265px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    z-index: 1000;
+    cursor: grab;
+    border: 2px solid #2c4c3b;
+    touch-action: none;
+  }
+  
+  .controls h4 { 
+    margin-bottom: 6px; 
+    font-size: 13px; 
+    color: #2c4c3b; 
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+  }
+  
+  .controls p { 
+    font-size: 10.5px; 
+    margin-bottom: 5px; 
+    line-height: 1.3; 
+  }
+
+  .crosscheck-box {
+    background: #f0f7f4;
+    border: 1px solid #2c4c3b;
+    padding: 6px;
+    border-radius: 4px;
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .crosscheck-box div {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-top: 2px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 7px;
+    margin-top: 6px;
+    background: #2c4c3b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 11px;
+  }
+  .btn:hover { background: #1e3529; }
+  .btn-reset { background: #c0392b; }
+  .btn-reset:hover { background: #962d22; }
+
+  .warning-overweight {
+    background-color: #ffcccc !important;
+    color: #cc0000 !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet-left">
+  <!-- الترويسة -->
+  <div class="top-header">
+    <div>Originator / Addresses</div>
+    <div class="ldm-box">
+      <span>L</span><span>D</span><span>M</span>
+      <strong style="margin-left: 8px; font-size: 12px;">ALL WEIGHTS IN KILOGRAM</strong>
+    </div>
+  </div>
+
+  <!-- الجدول الأول -->
+  <table>
+    <tr>
+      <td style="width: 18%;"><span class="label-tiny">Flight</span><input type="text" id="flight" value="LH 4032"></td>
+      <td style="width: 10%;"><span class="label-tiny">Date</span><input type="text" id="flight_day" value="03"></td>
+      <td style="width: 16%;"><span class="label-tiny">Registration</span><input type="text" id="reg" value="DAILU"></td>
+      <td style="width: 18%;"><span class="label-tiny">Version</span><input type="text" id="version" value="C48M66"></td>
+      <td style="width: 12%;"><span class="label-tiny">Crew</span><input type="text" id="crew" value="2/4"></td>
+      <td style="width: 26%;"><span class="label-tiny">Date</span><input type="text" id="full_date" value="28 JUL 2026"></td>
+    </tr>
+  </table>
+
+  <!-- الجدول الثاني -->
+  <table>
+    <tr>
+      <td colspan="2" class="bg-tinted text-center label-bold" style="width: 28%;">DRY OPERATING<br>WEIGHT</td>
+      <td style="width: 16%;"><input type="number" id="dow" value="41380"></td>
+      <td rowspan="2" class="bg-tinted text-center label-bold" style="width: 16%;">MAXIMUM<br>WEIGHTS FOR</td>
+      <td class="bg-tinted text-center label-bold" style="width: 13%;">ZERO FUEL</td>
+      <td class="bg-tinted text-center label-bold" style="width: 14%;">TAKE-OFF</td>
+      <td class="bg-tinted text-center label-bold" style="width: 13%;">LANDING</td>
+    </tr>
+    <tr>
+      <td colspan="2" class="text-left">Take-off Fuel <span style="float:right; font-weight:bold;">+</span></td>
+      <td><input type="number" id="tof" value="6900"></td>
+      <td><input type="number" id="mzfw" value="57000"></td>
+      <td><input type="number" id="mtow" value="70000"></td>
+      <td><input type="number" id="mlaw" value="61000"></td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="2" style="border-bottom: none;"></td>
+      <td class="text-left">Take-off Fuel <span style="float:right; font-weight:bold;">+</span></td>
+      <td class="bg-tinted"></td>
+      <td class="text-left">Trip Fuel <span style="float:right; font-weight:bold;">+</span></td>
+    </tr>
+    <tr>
+      <td><input type="number" id="tof_copy" readonly></td>
+      <td class="bg-tinted"></td>
+      <td><input type="number" id="trip_fuel" value="3477"></td>
+    </tr>
+    <tr>
+      <td colspan="3" style="border-top: none;"></td>
+      <td class="bg-tinted text-center"><span class="label-bold">Allowed Weight<br>for Take-off</span><br><span class="label-tiny">Lowest of a, b, c</span></td>
+      <td><span class="label-tiny">a</span><input type="number" id="allowed_a" readonly></td>
+      <td><span class="label-tiny">b</span><input type="number" id="allowed_b" readonly></td>
+      <td><span class="label-tiny">c</span><input type="number" id="allowed_c" readonly></td>
+    </tr>
+    <tr>
+      <td colspan="2" class="bg-tinted text-center label-bold">OPERATING WEIGHT <span style="float:right;">=</span></td>
+      <td><input type="number" id="ow" readonly></td>
+      <td class="text-center arrow-right"></td>
+      <td><input type="number" id="ow_copy" readonly></td>
+      <td colspan="2" class="bg-tinted"></td>
+    </tr>
+    <tr>
+      <td colspan="3" rowspan="3" style="vertical-align: top;"><span class="label-tiny">Notes:</span><input type="text" id="notes" value="FRA - LHR | LL: 03 | DOI: 31,9" style="text-align:left; font-size:11px;"></td>
+      <td class="bg-tinted text-center"><span class="label-bold">Allowed<br>Traffic Load</span> <span style="float:right;">=</span></td>
+      <td><input type="number" id="allowed_tl" readonly></td>
+      <td colspan="2" rowspan="3" class="bg-tinted"></td>
+    </tr>
+    <tr>
+      <td class="text-center">Total<br>Traffic Load <span style="float:right;">-</span></td>
+      <td><input type="number" id="ttl_top" readonly></td>
+    </tr>
+    <tr>
+      <td class="bg-tinted text-center"><span class="label-bold">UNDERLOAD</span><br>before LMC <span style="float:right;">=</span></td>
+      <td><input type="number" id="underload" readonly></td>
+    </tr>
+  </table>
+
+  <!-- الجدول الثالث -->
+  <table>
+    <tr>
+      <th rowspan="2" style="width: 7%;">Dest.</th>
+      <th colspan="2" style="width: 15%;">No. of</th>
+      <th rowspan="2" style="width: 11%;">TOTAL</th>
+      <th colspan="4" style="width: 44%;">DISTRIBUTION WEIGHT</th>
+      <th colspan="2" style="width: 23%;">Remarks<br><span class="label-tiny">PAX</span></th>
+    </tr>
+    <tr>
+      <th>PAX</th>
+      <th>Infants</th>
+      <th>1</th>
+      <th>4</th>
+      <th>5</th>
+      <th>0</th>
+      <th>C</th>
+      <th>M</th>
+    </tr>
+    <tr>
+      <td rowspan="5" class="dest-vertical"><input type="text" id="dest1" value="LHR"></td>
+      <td rowspan="4"><input type="number" id="pax1" readonly></td>
+      <td rowspan="4"><input type="number" id="inf1" value="1"></td>
+      <td><span class="label-tiny" style="float:right;">Tr</span></td>
+      <td><input type="number" id="tr_1"></td>
+      <td><input type="number" id="tr_4"></td>
+      <td><input type="number" id="tr_5"></td>
+      <td><input type="number" id="tr_0"></td>
+      <td><input type="number" id="pax_c" value="46"></td>
+      <td><input type="number" id="pax_m" value="36"></td>
+    </tr>
+    <tr>
+      <td><span class="label-tiny" style="float:right;">B</span><input type="number" id="tot_b" readonly></td>
+      <td><input type="number" id="b_1" value="300"></td>
+      <td><input type="number" id="b_4" value="690"></td>
+      <td><input type="number" id="b_5" value="0"></td>
+      <td><input type="number" id="b_0" value="0"></td>
+      <td colspan="2" rowspan="3" style="vertical-align: bottom;"><span class="label-tiny">PAX / BAGS (66 Pcs × 15kg):</span><input type="text" id="bag_pcs" value="66 Pcs" style="font-size:11px;"></td>
+    </tr>
+    <tr>
+      <td><span class="label-tiny" style="float:right;">C</span><input type="number" id="tot_c" readonly></td>
+      <td><input type="number" id="c_1" value="0"></td>
+      <td><input type="number" id="c_4" value="579"></td>
+      <td><input type="number" id="c_5" value="0"></td>
+      <td><input type="number" id="c_0" value="0"></td>
+    </tr>
+    <tr>
+      <td><span class="label-tiny" style="float:right;">M</span><input type="number" id="tot_m" readonly></td>
+      <td><input type="number" id="m_1" value="0"></td>
+      <td><input type="number" id="m_4" value="147"></td>
+      <td><input type="number" id="m_5" value="0"></td>
+      <td><input type="number" id="m_0" value="0"></td>
+    </tr>
+    <tr>
+      <td><span style="float:right;">/</span></td>
+      <td></td>
+      <td><span class="label-tiny" style="float:right;">T</span></td>
+      <td><span class="label-tiny">1/</span></td>
+      <td><span class="label-tiny">4/</span></td>
+      <td><span class="label-tiny">5/</span></td>
+      <td><span class="label-tiny">0/</span></td>
+      <td colspan="2" class="bg-tinted"></td>
+    </tr>
+
+    <tr class="bg-tinted">
+      <td rowspan="2" class="text-center label-bold" style="writing-mode: vertical-rl; transform: rotate(180deg);">Total</td>
+      <td><input type="number" id="total_pax" readonly></td>
+      <td><input type="number" id="total_inf" readonly></td>
+      <td><input type="number" id="total_deadload" readonly></td>
+      <td><input type="number" id="sum_cpt1" readonly></td>
+      <td><input type="number" id="sum_cpt4" readonly></td>
+      <td><input type="number" id="sum_cpt5" readonly></td>
+      <td><input type="number" id="sum_cpt0" readonly></td>
+      <td><input type="number" id="sum_c" readonly></td>
+      <td><input type="number" id="sum_m" readonly></td>
+    </tr>
+    <tr>
+      <td colspan="2" class="bg-tinted text-center label-tiny">Passenger Weight (86 kg)</td>
+      <td><input type="number" id="pax_weight" readonly></td>
+      <td colspan="6" class="bg-tinted"></td>
+    </tr>
+  </table>
+
+  <!-- الجدول الرابع -->
+  <div style="display: flex; gap: 4px;">
+    <table style="width: 46%;">
+      <tr>
+        <td class="label-bold">TOTAL TRAFFIC LOAD <span style="float:right;">=</span></td>
+        <td style="width: 38%;"><input type="number" id="final_ttl" readonly></td>
+      </tr>
+      <tr>
+        <td>Dry Operating Weight <span style="float:right; font-weight:bold;">+</span></td>
+        <td><input type="number" id="final_dow" readonly></td>
+      </tr>
+      <tr class="bg-tinted">
+        <td><span class="label-bold">ZERO FUEL WEIGHT</span><br>Max. <input type="number" id="final_mzfw" readonly style="width:65%; display:inline; font-size:12px;"> <span style="float:right; font-weight:bold;">=</span></td>
+        <td><input type="number" id="actual_zfw" readonly></td>
+      </tr>
+      <tr>
+        <td>Take-off Fuel <span style="float:right; font-weight:bold;">+</span></td>
+        <td><input type="number" id="final_tof" readonly></td>
+      </tr>
+      <tr class="bg-tinted">
+        <td><span class="label-bold">TAKE-OFF WEIGHT</span><br>Max. <input type="number" id="final_mtow" readonly style="width:65%; display:inline; font-size:12px;"> <span style="float:right; font-weight:bold;">=</span></td>
+        <td><input type="number" id="actual_tow" readonly></td>
+      </tr>
+      <tr>
+        <td>Trip Fuel <span style="float:right; font-weight:bold;">-</span></td>
+        <td><input type="number" id="final_trip" readonly></td>
+      </tr>
+      <tr class="bg-tinted">
+        <td><span class="label-bold">LANDING WEIGHT</span><br>Max. <input type="number" id="final_mlaw" readonly style="width:65%; display:inline; font-size:12px;"> <span style="float:right; font-weight:bold;">=</span></td>
+        <td><input type="number" id="actual_law" readonly></td>
+      </tr>
+      <tr>
+        <td colspan="2"><span class="label-bold">SI ➔</span> <input type="text" id="si_notes" style="width:80%; text-align:left; font-size:11px;"></td>
+      </tr>
+    </table>
+
+    <table style="width: 54%;">
+      <tr>
+        <th colspan="5" class="bg-tinted">LAST MINUTE CHANGES</th>
+      </tr>
+      <tr>
+        <th style="width: 14%;">Dest.</th>
+        <th style="width: 34%;">Specification</th>
+        <th style="width: 16%;">Cl/Cpt</th>
+        <th style="width: 18%;">plus</th>
+        <th style="width: 18%;">minus</th>
+      </tr>
+      <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="number" class="lmc-plus"></td><td><input type="number" class="lmc-minus"></td></tr>
+      <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="number" class="lmc-plus"></td><td><input type="number" class="lmc-minus"></td></tr>
+      <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="number" class="lmc-plus"></td><td><input type="number" class="lmc-minus"></td></tr>
+      <tr>
+        <td colspan="3" class="text-left">Load LMC (Total)</td>
+        <td><input type="number" id="lmc_plus_tot" readonly></td>
+        <td><input type="number" id="lmc_minus_tot" readonly></td>
+      </tr>
+      <tr>
+        <td colspan="3" class="text-left">TOF Adjustment</td>
+        <td colspan="2"><input type="number" id="tof_adj" value="0"></td>
+      </tr>
+      <tr class="bg-tinted">
+        <td colspan="3" class="text-left label-bold">TOTAL LMC +/- <span style="float:right;">=</span></td>
+        <td colspan="2"><input type="number" id="total_lmc" readonly></td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:left; vertical-align:top; height:32px;">
+          <span class="label-tiny">Prepared by :</span>
+          <input type="text" id="prepared_by" value="STUDENT / LOADMASTER" style="text-align:center; font-size:12px;">
+        </td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:left; vertical-align:top; height:28px;">
+          <span class="label-tiny">Approved by :</span>
+          <input type="text" id="approved_by" style="text-align:center; font-size:12px;">
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- لوحة التحكم القابلة للتحريك -->
+<div class="controls" id="draggableControls">
+  <h4>Control and Verification Panel</h4>
+<p>• <strong>Approved weights:</strong> Person 86 kg | Bag 15 kg.</p>
+  
+  <div class="crosscheck-box">
+    <span style="color:#2c4c3b; font-weight:bold;"> Verification number 100% (Cross-Check):</span>
+    <div><span>1. Allowed TOW - Underload:</span> <span id="chk1" style="color:#0b3d91;">0</span></div>
+    <div><span>2. Actual TOW (ZFW + TOF):</span> <span id="chk2" style="color:#0b3d91;">0</span></div>
+  </div>
+
+  <button class="btn" onclick="loadExerciseData()"> DATA 2</button>
+  <button class="btn" onclick="loadRedSampleData()"> DATA 1</button>
+  <button class="btn btn-reset" onclick="clearAll()"> EMPTAY</button>
+</div>
+
+<script>
+  const dragPanel = document.getElementById('draggableControls');
+  let isDragging = false, startX, startY, initialX, initialY;
+
+  function dragStart(e) {
+    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    startX = clientX;
+    startY = clientY;
+    const rect = dragPanel.getBoundingClientRect();
+    initialX = rect.left;
+    initialY = rect.top;
+    dragPanel.style.cursor = 'grabbing';
+  }
+
+  function dragMove(e) {
+    if (!isDragging) return;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
+    dragPanel.style.left = `${initialX + dx}px`;
+    dragPanel.style.top = `${initialY + dy}px`;
+    dragPanel.style.right = 'auto';
+  }
+
+  function dragEnd() {
+    isDragging = false;
+    dragPanel.style.cursor = 'grab';
+  }
+
+  dragPanel.addEventListener('mousedown', dragStart);
+  document.addEventListener('mousemove', dragMove);
+  document.addEventListener('mouseup', dragEnd);
+
+  dragPanel.addEventListener('touchstart', dragStart, { passive: true });
+  document.addEventListener('touchmove', dragMove, { passive: true });
+  document.addEventListener('touchend', dragEnd);
+
+  const STD_PAX_WEIGHT = 86;
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function setVal(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.value = Math.round(value);
+  }
+
+  function calculateAll() {
+    const dow = val('dow');
+    const tof = val('tof');
+    const mzfw = val('mzfw');
+    const mtow = val('mtow');
+    const mlaw = val('mlaw');
+    const tripFuel = val('trip_fuel');
+
+    setVal('tof_copy', tof);
+
+    const allowedA = mzfw + tof;
+    const allowedB = mtow;
+    const allowedC = mlaw + tripFuel;
+
+    setVal('allowed_a', allowedA);
+    setVal('allowed_b', allowedB);
+    setVal('allowed_c', allowedC);
+
+    const allowedTakeoffWeight = Math.min(allowedA, allowedB, allowedC);
+    const ow = dow + tof;
+    setVal('ow', ow);
+    setVal('ow_copy', ow);
+
+    const allowedTrafficLoad = allowedTakeoffWeight - ow;
+    setVal('allowed_tl', allowedTrafficLoad);
+
+    const paxC = val('pax_c');
+    const paxM = val('pax_m');
+    const inf1 = val('inf1');
+    const pax1 = paxC + paxM;
+
+    setVal('pax1', pax1);
+    setVal('total_pax', pax1);
+    setVal('total_inf', inf1);
+    setVal('sum_c', paxC);
+    setVal('sum_m', paxM);
+
+    const paxWeight = pax1 * STD_PAX_WEIGHT;
+    setVal('pax_weight', paxWeight);
+
+    const totB = val('b_1') + val('b_4') + val('b_5') + val('b_0');
+    const totC = val('c_1') + val('c_4') + val('c_5') + val('c_0');
+    const totM = val('m_1') + val('m_4') + val('m_5') + val('m_0');
+
+    setVal('tot_b', totB);
+    setVal('tot_c', totC);
+    setVal('tot_m', totM);
+
+    const sumCpt1 = val('tr_1') + val('b_1') + val('c_1') + val('m_1');
+    const sumCpt4 = val('tr_4') + val('b_4') + val('c_4') + val('m_4');
+    const sumCpt5 = val('tr_5') + val('b_5') + val('c_5') + val('m_5');
+    const sumCpt0 = val('tr_0') + val('b_0') + val('c_0') + val('m_0');
+
+    setVal('sum_cpt1', sumCpt1);
+    setVal('sum_cpt4', sumCpt4);
+    setVal('sum_cpt5', sumCpt5);
+    setVal('sum_cpt0', sumCpt0);
+
+    const totalDeadload = sumCpt1 + sumCpt4 + sumCpt5 + sumCpt0;
+    setVal('total_deadload', totalDeadload);
+
+    const ttl = paxWeight + totalDeadload;
+    setVal('ttl_top', ttl);
+    setVal('final_ttl', ttl);
+
+    const underload = allowedTrafficLoad - ttl;
+    setVal('underload', underload);
+
+    setVal('final_dow', dow);
+    setVal('final_mzfw', mzfw);
+    setVal('final_tof', tof);
+    setVal('final_mtow', mtow);
+    setVal('final_trip', tripFuel);
+    setVal('final_mlaw', mlaw);
+
+    const actualZfw = dow + ttl;
+    const actualTow = actualZfw + tof;
+    const actualLaw = actualTow - tripFuel;
+
+    setVal('actual_zfw', actualZfw);
+    setVal('actual_tow', actualTow);
+    setVal('actual_law', actualLaw);
+
+    document.getElementById('chk1').textContent = Math.round(allowedTakeoffWeight - underload);
+    document.getElementById('chk2').textContent = Math.round(actualTow);
+
+    checkLimit('actual_zfw', actualZfw, mzfw);
+    checkLimit('actual_tow', actualTow, mtow);
+    checkLimit('actual_law', actualLaw, mlaw);
+    checkLimit('underload', underload, 0, true);
+
+    let lmcPlus = 0;
+    document.querySelectorAll('.lmc-plus').forEach(el => lmcPlus += (parseFloat(el.value) || 0));
+    let lmcMinus = 0;
+    document.querySelectorAll('.lmc-minus').forEach(el => lmcMinus += (parseFloat(el.value) || 0));
+
+    setVal('lmc_plus_tot', lmcPlus);
+    setVal('lmc_minus_tot', lmcMinus);
+    const totalLmc = lmcPlus - lmcMinus + val('tof_adj');
+    setVal('total_lmc', totalLmc);
+  }
+
+  function checkLimit(id, actual, max, isUnderload = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (isUnderload ? (actual < 0) : (actual > max)) {
+      el.classList.add('warning-overweight');
+    } else {
+      el.classList.remove('warning-overweight');
+    }
+  }
+
+  function loadExerciseData() {
+    document.getElementById('flight').value = "LH 4032";
+    document.getElementById('flight_day').value = "03";
+    document.getElementById('reg').value = "DAILU";
+    document.getElementById('version').value = "C48M66";
+    document.getElementById('crew').value = "2/4";
+    document.getElementById('full_date').value = "28 JUL 2026";
+    document.getElementById('notes').value = "FRA - LHR | LL: 03 | DOI: 31,9";
+    document.getElementById('dow').value = 41380;
+    document.getElementById('tof').value = 6900;
+    document.getElementById('mzfw').value = 57000;
+    document.getElementById('mtow').value = 70000;
+    document.getElementById('mlaw').value = 61000;
+    document.getElementById('trip_fuel').value = 3477;
+    document.getElementById('dest1').value = "LHR";
+    document.getElementById('pax_c').value = 46;
+    document.getElementById('pax_m').value = 36;
+    document.getElementById('inf1').value = 1;
+    document.getElementById('bag_pcs').value = "66 Pcs";
+    
+    // التعديل المطلوب بناءً على الصورة وتوجيهاتك:
+    document.getElementById('b_1').value = 300; // الحجرة 1 (LB)
+    document.getElementById('b_4').value = 690; // الحجرة 4 (LB الباقي: 990 - 300)
+    
+    document.getElementById('c_1').value = 0;
+    document.getElementById('c_4').value = 579;
+    document.getElementById('m_1').value = 0;
+    document.getElementById('m_4').value = 147;
+    calculateAll();
+  }
+
+  function loadRedSampleData() {
+    document.getElementById('flight').value = "LH 882";
+    document.getElementById('flight_day').value = "01";
+    document.getElementById('reg').value = "DAILA";
+    document.getElementById('version').value = "12/120";
+    document.getElementById('crew').value = "2/4";
+    document.getElementById('full_date').value = "01 JUL 2014";
+    document.getElementById('notes').value = "Sample Check";
+    document.getElementById('dow').value = 41190;
+    document.getElementById('tof').value = 5000;
+    document.getElementById('mzfw').value = 57000;
+    document.getElementById('mtow').value = 70000;
+    document.getElementById('mlaw').value = 61000;
+    document.getElementById('trip_fuel').value = 2198;
+    document.getElementById('dest1').value = "MUC";
+    document.getElementById('pax_c').value = 9;
+    document.getElementById('pax_m').value = 68;
+    document.getElementById('inf1').value = 1;
+    document.getElementById('bag_pcs').value = "PAX";
+    document.getElementById('b_1').value = 120;
+    document.getElementById('b_4').value = 660;
+    document.getElementById('c_1').value = 0;
+    document.getElementById('c_4').value = 264;
+    document.getElementById('m_1').value = 0;
+    document.getElementById('m_4').value = 121;
+    calculateAll();
+  }
+
+  function clearAll() {
+    document.querySelectorAll('input').forEach(input => {
+      if (!input.readOnly) input.value = '';
+    });
+    calculateAll();
+  }
+
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calculateAll);
+  });
+
+  window.onload = calculateAll;
+</script>
+
+</body>
+</html>

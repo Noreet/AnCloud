@@ -1,0 +1,1198 @@
+﻿<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Nasri - Integrationsingenieur</title>
+    <!-- FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خطوط Google (Cairo للعربية و Inter للغات اللاتينية) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --primary-hover: #004494;
+            --secondary-color: #b33939;
+            --bg-body: #eef2f5;
+            --bg-container: #ffffff;
+            --bg-card: #f8f9fa;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border-color: #dfe6e9;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        /* متغيرات الوضع الليلي */
+        [data-theme="dark"] {
+            --primary-color: #4da3ff;
+            --primary-hover: #74b9ff;
+            --secondary-color: #ff6b6b;
+            --bg-body: #121212;
+            --bg-container: #1e1e1e;
+            --bg-card: #2a2a2a;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #383838;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(30, 30, 30, 0.92);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            padding-top: 90px;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* تغيير الخط عند اختيار اللغة العربية */
+        html[lang="ar"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* شريط التقدم العلوي */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* شريط التنقل (Navbar) */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 12px 20px;
+        }
+
+        .nav-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* تنسيق القوائم المنسدلة والعناصر الجديدة */
+        .control-select, .icon-btn, .widget-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .control-select:hover, .icon-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .widget-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: default;
+            font-size: 0.78rem;
+        }
+
+        .widget-item i {
+            color: var(--primary-color);
+        }
+      
+        /* تنسيق القوائم المنسدلة المخصصة (Dropdown List) */
+        .custom-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-toggle:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 0;
+            background: var(--bg-container);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            min-width: 90px;
+            z-index: 1002;
+            overflow: hidden;
+        }
+
+        .custom-dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+      
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-container);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.3);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        header h2 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* معلومات الاتصال */
+        .contact-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-item {
+            margin: 5px 10px;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            margin-inline-end: 6px;
+        }
+
+        .contact-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* البيانات الشخصية */
+        .personal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            background: var(--bg-container);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .personal-details h3 {
+            grid-column: 1 / -1;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* الأقسام الرئيسية */
+        section {
+            margin-bottom: 45px;
+            scroll-margin-top: 85px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+        }
+
+        /* الجدول الزمني */
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content ul {
+            list-style-type: disc;
+            padding-inline-start: 20px;
+        }
+
+        .timeline-content li {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        /* بطاقات المهارات */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            padding: 18px;
+            border-inline-start: 4px solid var(--primary-color);
+            border-radius: 6px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .skill-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        html[dir="rtl"] .skill-box:hover {
+            transform: translateX(-5px);
+        }
+
+        .skill-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        /* اللغات والاهتمامات */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-2 ul {
+            padding-inline-start: 20px;
+        }
+
+        /* زر الصعود للأعلى */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.2s ease;
+        }
+
+        #scrollTopBtn:hover {
+            transform: scale(1.1);
+        }
+
+        /* إعدادات الطباعة */
+        @media print {
+            nav, #scrollTopBtn, .progress-bar {
+                display: none !important;
+            }
+            body {
+                padding: 0;
+                background: #fff;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            section {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                padding-top: 130px;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 6px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط تقدم القراءة -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav_about">Über mich</a></li>
+                <li><a href="#experience" data-i18n="nav_exp">Werdegang</a></li>
+                <li><a href="#education" data-i18n="nav_edu">Ausbildung</a></li>
+                <li><a href="#languages" data-i18n="nav_lang">Sprachen</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                    <!-- Pages Dropdown -->
+        <div class="custom-dropdown" id="pagesDropdown">
+            <button class="dropdown-toggle" onclick="toggleDropdown('pagesDropdown', event)">
+                <span>projects</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <div class="dropdown-menu">
+                <a href="3-letter-code.html" class="dropdown-item">3 letter code</a>
+                <a href="Load-&-Trim-Sheet.html" class="dropdown-item">Load & Trim Sheet</a>
+           <!--     <a href="page3.html" class="dropdown-item">projects 3</a>   -->
+            </div>
+        </div>
+                <!-- قائمة اللغات المنسدلة المخصصة -->
+                <div class="custom-dropdown" id="langDropdown">
+                    <button class="dropdown-toggle" onclick="toggleDropdown('langDropdown', event)">
+                        <span id="currentLangText">DE</span> <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" onclick="setLanguage('de'); closeAllDropdowns()">DE</div>
+                        <div class="dropdown-item" onclick="setLanguage('en'); closeAllDropdowns()">EN</div>
+                        <div class="dropdown-item" onclick="setLanguage('ar'); closeAllDropdowns()">عربي</div>
+                    </div>
+                </div>
+
+                <!-- قائمة الثيمات المنسدلة المخصصة -->
+                <div class="custom-dropdown" id="themeDropdown">
+                    <button class="dropdown-toggle" onclick="toggleDropdown('themeDropdown', event)">
+                        <span id="currentThemeText"><i class="fas fa-moon"></i></span> <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" onclick="changeTheme('light'); closeAllDropdowns()"><i class="fas fa-sun"></i> Light</div>
+                        <div class="dropdown-item" onclick="changeTheme('dark'); closeAllDropdowns()"><i class="fas fa-moon"></i> Dark</div>
+                    </div>
+                </div>
+
+                <!-- رمز الساعة (برلين) -->
+                <div class="widget-item" title="Berlin Uhrzeit">
+                    <i class="fas fa-clock"></i>
+                    <span id="BerlinClock">--:--</span>
+                </div>
+
+                <!-- رمز الطقس (برلين) -->
+                <div class="widget-item" title="Berlin Wetter">
+                    <i class="fas fa-cloud-sun" id="weatherIcon"></i>
+                    <span id="BerlinTemp">12°C</span>
+                </div>
+
+                <button class="icon-btn" onclick="window.print()" title="Drucken / PDF"><i class="fas fa-print"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header>
+            <img src="IMG_20261121_102208.jpg" alt="Abdullah Nasri" class="profile-img" onerror="this.src='https://via.placeholder.com/150?text=AN'">
+            <h1 data-i18n="name">Abdullah Nasri</h1>
+            <h2 data-i18n="role">Integrationsingenieur</h2>
+        </header>
+
+        <!--
+        <!-- معلومات الاتصال --
+        <div class="contact-section">
+            <div class="contact-item"><i class="fas fa-home"></i> Lilli-Henoch-Str. 19, D-10405 Berlin</div>
+            <div class="contact-item"><i class="fas fa-phone"></i> <span dir="ltr">+49 1521 4909398</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> nasri.abdullah1@outlook.com</div>
+            <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/abdullah-nasri" target="_blank">LinkedIn</a></div>
+        </div>
+        
+        <!-- البيانات الشخصية --
+        <div class="personal-details">
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
+            <div><strong data-i18n="dob_label">Geburtsdatum:</strong> <span data-i18n="dob_val">21.01.1991</span></div>
+            <div><strong data-i18n="pob_label">Geburtsort:</strong> <span data-i18n="pob_val">Riad</span></div>
+            <div><strong data-i18n="marital_label">Familienstand:</strong> <span data-i18n="marital_val">Ledig</span></div>
+            <div><strong data-i18n="nat_label">Staatsangehörigkeit:</strong> <span data-i18n="nat_val">Syrer</span></div>
+            <div><strong data-i18n="height_label">Größe:</strong> <span data-i18n="height_val">165 cm</span></div>
+            <div><strong data-i18n="license_label">Führerschein:</strong> <span data-i18n="license_val">Noch nicht</span></div>
+        </div>
+       -->
+
+        <div class="contact-section">
+            <!-- ستظهر هذه العناصر فقط بعد إدخال كلمة المرور الصحيحة -->
+            <div class="contact-item" id="address-item" style="display:none;"><i class="fas fa-home"></i> <span id="address_val"></span></div>
+            <div class="contact-item" id="phone-item" style="display:none;"><i class="fas fa-phone"></i> <span dir="ltr" id="phone_val"></span></div>
+            
+            <div class="contact-item"><i class="fas fa-envelope"></i> nasri.abdullah1@outlook.com</div>
+            <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/abdullah-nasri" target="_blank">LinkedIn</a></div>
+        </div>
+
+        <!-- صندوق طلب كلمة المرور -->
+        <div class="personal-details" id="password-gate">
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
+            <div style="grid-column: 1 / -1; text-align: center; padding: 15px;">
+                <p style="margin-bottom: 10px;" data-i18n="gate_msg">Persönliche Daten sind geschützt</p>
+                <input type="password" id="db-password" data-i18n-placeholder="gate_placeholder" placeholder="Passwort" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); margin-inline-end: 8px; margin-bottom: 10px;">
+                <button onclick="unlockDetails()" style="padding: 8px 15px; background: var(--primary-color); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;" data-i18n="gate_btn">Anzeigen</button>
+                <p id="error-msg" style="color: var(--secondary-color); margin-top: 10px; display: none;" data-i18n="gate_error">Falsches Passwort!</p>
+            </div>
+        </div>
+
+        <!-- عرض البيانات الشخصية (مخفي افتراضياً) -->
+        <div class="personal-details" id="personal-info-display" style="display: none;">
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
+            <div><strong data-i18n="dob_label">Geburtsdatum:</strong> <span id="dob_val"></span></div>
+            <div><strong data-i18n="pob_label">Geburtsort:</strong> <span id="pob_val"></span></div>
+            <div><strong data-i18n="marital_label">Familienstand:</strong> <span id="marital_val"></span></div>
+            <div><strong data-i18n="nat_label">Staatsangehörigkeit:</strong> <span id="nat_val"></span></div>
+            <div><strong data-i18n="height_label">Größe:</strong> <span id="height_val"></span></div>
+            <div><strong data-i18n="license_label">Führerschein:</strong> <span id="license_val"></span></div>
+        </div>
+
+        <!-- نبذة عني والمهارات -->
+        <section id="about">
+            <h2 data-i18n="sec_about">Über mich & Kompetenzen</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h4 data-i18n="skill1_title">Über mich</h4>
+                    <p data-i18n="skill1_desc">Ich bin ein engagierter und lösungsorientierter Profi, der schnell neue Konzepte erfasst, hoch motiviert und begeistert ist. Ich bin stets höflich, hilfsbereit und zielorientiert. Ich arbeite selbstständig und zuverlässig und habe einen starken Wissensdurst sowie Ausdauer.</p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill2_title">Berufliche Kompetenzen</h4>
+                    <p data-i18n="skill2_desc">Bei der plista GmbH habe ich Widgets entwickelt, APIs integriert und eng mit Teams zusammengearbeitet, um digitale Werbe- und Content-Empfehlungslösungen für internationale Kunden zu realisieren. Meine Erfahrung mit Webtechnologien, API-Integration, JavaScript, TypeScript, Angular, Node.js und relationalen Datenbanken bildet eine solide Basis für den Aufbau skalierbarer Systeme.</p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill3_title">Technische Fachkenntnisse</h4>
+                    <p data-i18n="skill3_desc">Physiker und Fachinformatiker für Anwendungsentwicklung, Fünf Jahre Erfahrung in der Softwareentwicklung.<br>
+                    <strong>Technische Kenntnisse:</strong> Angular Material UI-Komponentenbibliothek, NgRx, MS Visual Studio Code, MySQL Server, Postman, GitLab, Docker, Linux, JavaScript, PHP.<br>
+                    <strong>EDV-Kenntnisse:</strong> Docker, JIRA</p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill4_title">Soziale und organisatorische Fähigkeiten</h4>
+                    <p data-i18n="skill4_desc">Ich verfüge über ein tiefgehendes Verständnis für multikulturelle Arbeitsplätze. Organisation logistischer Abläufe. Effizientes Zeitmanagement.</p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill5_title">Persönliche Werte & Arbeitsweise</h4>
+                    <p data-i18n="skill5_desc">Ich lege großen Wert auf Respekt, Vertrauen, Wertschätzung und Zuverlässigkeit. Mein Arbeitsstil ist geprägt von Selbstständigkeit, Lösungsorientierung, Wissensbegierde und Durchhaltevermögen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المسار المهني -->
+        <section id="experience">
+            <h2 data-i18n="sec_exp">Beruflicher Werdegang</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-date" data-i18n="exp1_date">2023 – heute</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp1_company">Verschiedene Unternehmen, Berlin</h3>
+                    <p data-i18n="exp1_role">Berufliche Orientierung</p>
+                    <ul data-i18n="exp1_list">
+                        <li>Weiterbildung zum Flugzeugabfertigung - TÜV Rheinland Akademie</li>
+                        <li>Selbstgesteuertes Lernen im Bereich IT-Support und Systemintegration</li>
+                        <li>Aktivitäten zur Bewerbung</li>
+                        <li>Coaching für Bewerbungen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2018 – 2022</div>
+                <div class="timeline-content">
+                    <h3>plista GmbH, Berlin</h3>
+                    <p data-i18n="exp2_role">Junior Integrationsingenieur (VZ)</p>
+                    <ul data-i18n="exp2_list">
+                        <li>Erstellung und Anpassung von Widgets mit TypeScript, Angular, SQL, HTML, CSS und JavaScript innerhalb der Websites unserer Kunden</li>
+                        <li>Technische Unterstützung für Publisher, inklusive Beratung und Fehlersuche bei der Widget-Integration</li>
+                        <li>Enge Zusammenarbeit mit Technik-Account-Managern und Publisher Support mithilfe von Jira, um eine erfolgreiche Integration auf internationalen Märkten sicherzustellen</li>
+                        <li>Teilnahme an Nebenprojekten mit Fokus auf Angular, Frontend- und Backend-Entwicklung, API-Integration, Docker, PHP, SQL und weitere Technologien</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2014 – 2015</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp3_company">Universität Damaskus, Damaskus</h3>
+                    <p data-i18n="exp3_role">Physiklaborant</p>
+                    <ul data-i18n="exp3_list">
+                        <li>Entwerfen und Durchführung von Experimenten zur Überprüfung von Hypothesen und zur Gewinnung von Erkenntnissen</li>
+                        <li>Systematisches Sammeln, Analysieren und Interpretieren von Daten, um fundierte Schlussfolgerungen zu ziehen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2007 – 2014</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp4_company">Verschiedene Unternehmen, Damaskus</h3>
+                    <p data-i18n="exp4_role">Berufliche Tätigkeiten und ehrenamtliches Engagement während des Studiums</p>
+                    <ul data-i18n="exp4_list">
+                        <li>Tischler und Elektrohelfer</li>
+                        <li>Bürotätigkeiten</li>
+                        <li>Lagertätigkeiten im Automobilhandel</li>
+                        <li>Assistent eines Hemden-Schneiders</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- التعليم -->
+        <section id="education">
+            <h2 data-i18n="sec_edu">Aus-/Weiterbildung</h2>
+          
+            <div class="timeline-item">
+                <div class="timeline-date">10/2026 – 01/2027</div>
+                <div class="timeline-content">
+                    <h3>TÜV Rheinland Akademie GmbH, Berlin</h3>
+                    <p data-i18n="edu1_role">Abschluss – Weiterbildung zum Flugzeugabfertigung</p>
+                    <ul data-i18n="edu1_list">
+                        <li>Flughafenaufbau, Vorgabe IATA/ICAO</li>
+                        <li>Flottenkunde</li>
+                        <li>Zertifikat: Dangerous Goods Regulation PK H</li>
+                        <li>Zuverlässigkeitsüberprüfung gem §7 Abs. 1 NR.1 LuftSiG</li>
+                        <li>Ramp Safety, Arbeits- und Brandschutz</li>
+                        <li>Labeling</li>
+                        <li>Teilnahmebescheinigung: Erste Hilfe</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2016 – 2017</div>
+                <div class="timeline-content">
+                    <h3>DCI Digital Career Institute, Berlin</h3>
+                    <p data-i18n="edu2_role">Abschluss – Weiterbildung zum Webentwickler</p>
+                    <ul data-i18n="edu2_list">
+                        <li>Grundlagen des Web Developments (384 UE) - HTML, CSS, JavaScript, jQuery, AJAX</li>
+                        <li>Vertiefte Kenntnisse im Web Development (768 UE) - TypeScript, React, WordPress, MongoDB, MySQL</li>
+                        <li>Deutsch als Fremdsprache für Programmierer (288 UE)</li>
+                        <li>Praktikum (480 UE)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2009 – 2013</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="edu3_company">Universität Damaskus, Damaskus</h3>
+                    <p data-i18n="edu3_role">Abschluss – Bachelor's degree in Physics (73,61% Good - 2,9 GPA)</p>
+                    <ul data-i18n="edu3_list">
+                        <li>Physikalische Grundlagen — Mechanik, Elektronik, Elektromagnetismus, Thermodynamik, Optik, Molekularphysik, Quantenmechanik, Festkörperphysik</li>
+                        <li>Analytische Problemlösung und mathematische Modellierung</li>
+                        <li>Experimentelle Physik — Durchführung von Experimenten, Messungen und Datenauswertung (Rechenphysik)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2007 – 2009</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="edu4_company">Alsaade-Schule, Damaskus</h3>
+                    <p data-i18n="edu4_role">Abschluss — allgemeine Hochschulreife (Abschlussnote 209/240 – 87,08% - 1,6 GPA)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- اللغات والاهتمامات -->
+        <div class="grid-2" id="languages">
+            <section>
+                <h2 data-i18n="sec_lang">Sprachen</h2>
+                <ul data-i18n="lang_list">
+                    <li><strong>Deutsch:</strong> B2 gut</li>
+                    <li><strong>Englisch:</strong> sehr gut</li>
+                    <li><strong>Arabisch:</strong> Muttersprache</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 data-i18n="sec_int">Interessen</h2>
+                <p data-i18n="int_desc">Freizeitsport (Rad fahren, Tischtennis), Die Zeitung lesen, E-Sport, Reisen, Kino</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- زر الصعود للأعلى -->
+    <button id="scrollTopBtn" onclick="scrollToTop()" title="Nach oben"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // قاموس الترجمة (ألماني، إنجليزي، عربي)
+        const translations = {
+            de: {
+                nav_about: "Über mich",
+                nav_exp: "Werdegang",
+                nav_edu: "Ausbildung",
+                nav_lang: "Sprachen",
+                name: "Abdullah Nasri",
+                role: "Integrationsingenieur",
+                personal_title: "Persönliche Angaben",
+                dob_label: "Geburtsdatum:",
+                dob_val: "21.01.1991",
+                pob_label: "Geburtsort:",
+                pob_val: "Riad",
+                marital_label: "Familienstand:",
+                marital_val: "Ledig",
+                nat_label: "Staatsangehörigkeit:",
+                nat_val: "Syrer",
+                height_label: "Größe:",
+                height_val: "165 cm",
+                license_label: "Führerschein:",
+                license_val: "Noch nicht",
+                sec_about: "Über mich & Kompetenzen",
+                skill1_title: "Über mich",
+                skill1_desc: "Ich bin ein engagierter und lösungsorientierter Profi, der schnell neue Konzepte erfasst, hoch motiviert und begeistert ist. Ich bin stets höflich, hilfsbereit und zielorientiert. Ich arbeite selbstständig und zuverlässig und habe einen starken Wissensdurst sowie Ausdauer.",
+                skill2_title: "Berufliche Kompetenzen",
+                skill2_desc: "Bei der plista GmbH habe ich Widgets entwickelt, APIs integriert und eng mit Teams zusammengearbeitet, um digitale Werbe- und Content-Empfehlungslösungen für internationale Kunden zu realisieren. Meine Erfahrung mit Webtechnologien, API-Integration, JavaScript, TypeScript, Angular, Node.js und relationalen Datenbanken bildet eine solide Basis für den Aufbau skalierbarer Systeme.",
+                skill3_title: "Technische Fachkenntnisse",
+                skill3_desc: "Physiker und Fachinformatiker für Anwendungsentwicklung, Fünf Jahre Erfahrung in der Softwareentwicklung.<br><strong>Technische Kenntnisse:</strong> Angular Material UI-Komponentenbibliothek, NgRx, MS Visual Studio Code, MySQL Server, Postman, GitLab, Docker, Linux, JavaScript, PHP.<br><strong>EDV-Kenntnisse:</strong> Docker, JIRA",
+                skill4_title: "Soziale und organisatorische Fähigkeiten",
+                skill4_desc: "Ich verfüge über ein tiefgehendes Verständnis für multikulturelle Arbeitsplätze. Organisation logistischer Abläufe. Effizientes Zeitmanagement.",
+                skill5_title: "Persönliche Werte & Arbeitsweise",
+                skill5_desc: "Ich lege großen Wert auf Respekt, Vertrauen, Wertschätzung und Zuverlässigkeit. Mein Arbeitsstil ist geprägt von Selbstständigkeit, Lösungsorientierung, Wissensbegierde und Durchhaltevermögen.",
+                sec_exp: "Beruflicher Werdegang",
+                exp1_date: "2023 – heute",
+                exp1_company: "Verschiedene Unternehmen, Berlin",
+                exp1_role: "Berufliche Orientierung",
+                exp1_list: "<li>Weiterbildung zum Flugzeugabfertigung - TÜV Rheinland Akademie</li><li>Selbstgesteuertes Lernen im Bereich IT-Support und Systemintegration</li><li>Aktivitäten zur Bewerbung</li><li>Coaching für Bewerbungen</li>",
+                exp2_role: "Junior Integrationsingenieur (VZ)",
+                exp2_list: "<li>Erstellung und Anpassung von Widgets mit TypeScript, Angular, SQL, HTML, CSS und JavaScript innerhalb der Websites unserer Kunden</li><li>Technische Unterstützung für Publisher, inklusive Beratung und Fehlersuche bei der Widget-Integration</li><li>Enge Zusammenarbeit mit Technik-Account-Managern und Publisher Support mithilfe von Jira, um eine erfolgreiche Integration auf internationalen Märkten sicherzustellen</li><li>Teilnahme an Nebenprojekten mit Fokus auf Angular, Frontend- und Backend-Entwicklung, API-Integration, Docker, PHP, SQL und weitere Technologien</li>",
+                exp3_company: "Universität Damaskus, Damaskus",
+                exp3_role: "Physiklaborant",
+                exp3_list: "<li>Entwerfen und Durchführung von Experimenten zur Überprüfung von Hypothesen und zur Gewinnung von Erkenntnissen</li><li>Systematisches Sammeln, Analysieren und Interpretieren von Daten, um fundierte Schlussfolgerungen zu ziehen</li>",
+                exp4_company: "Verschiedene Unternehmen, Damaskus",
+                exp4_role: "Berufliche Tätigkeiten und ehrenamtliches Engagement während des Studiums",
+                exp4_list: "<li>Tischler und Elektrohelfer</li><li>Bürotätigkeiten</li><li>Lagertätigkeiten im Automobilhandel</li><li>Assistent eines Hemden-Schneiders</li>",
+                sec_edu: "Aus-/Weiterbildung",
+                edu1_role: "Abschluss – Weiterbildung zum Flugzeugabfertigung",
+                edu1_list: "<li>Flughafenaufbau, Vorgabe IATA/ICAO</li><li>Flottenkunde</li><li>Zertifikat: Dangerous Goods Regulation PK H</li><li>Zuverlässigkeitsüberprüfung gem §7 Abs. 1 NR.1 LuftSiG</li><li>Ramp Safety, Arbeits- und Brandschutz</li><li>Labeling</li><li>Teilnahmebescheinigung: Erste Hilfe</li>",
+                edu2_role: "Abschluss – Weiterbildung zum Webentwickler",
+                edu2_list: "<li>Grundlagen des Web Developments (384 UE) - HTML, CSS, JavaScript, jQuery, AJAX</li><li>Vertiefte Kenntnisse im Web Development (768 UE) - TypeScript, React, WordPress, MongoDB, MySQL</li><li>Deutsch als Fremdsprache für Programmierer (288 UE)</li><li>Praktikum (480 UE)</li>",
+                edu3_company: "Universität Damaskus, Damaskus",
+                edu3_role: "Abschluss – Bachelor's degree in Physics (73,61% Good - 2,9 GPA)",
+                edu3_list: "<li>Physikalische Grundlagen — Mechanik, Elektronik, Elektromagnetismus, Thermodynamik, Optik, Molekularphysik, Quantenmechanik, Festkörperphysik</li><li>Analytische Problemlösung und mathematische Modellierung</li><li>Experimentelle Physik — Durchführung von Experimenten, Messungen und Datenauswertung (Rechenphysik)</li>",
+                edu4_company: "Alsaade-Schule, Damaskus",
+                edu4_role: "Abschluss — allgemeine Hochschulreife (Abschlussnote 209/240 – 87,08% - 1,6 GPA)",
+                sec_lang: "Sprachen",
+                lang_list: "<li><strong>Deutsch:</strong> B2 gut</li><li><strong>Englisch:</strong> sehr gut</li><li><strong>Arabisch:</strong> Muttersprache</li>",
+                sec_int: "Interessen",
+                int_desc: "Freizeitsport (Rad fahren, Tischtennis), Die Zeitung lesen, E-Sport, Reisen, Kino",
+                gate_msg: "Persönliche Daten sind geschützt",
+                gate_placeholder: "Passwort",
+                gate_btn: "Anzeigen",
+                gate_error: "Falsches Passwort!",
+            },
+            en: {
+                nav_about: "About Me",
+                nav_exp: "Experience",
+                nav_edu: "Education",
+                nav_lang: "Languages",
+                name: "Abdullah Nasri",
+                role: "Integration Engineer",
+                personal_title: "Personal Details",
+                dob_label: "Date of Birth:",
+                dob_val: "21.01.1991",
+                pob_label: "Place of Birth:",
+                pob_val: "Riyadh",
+                marital_label: "Marital Status:",
+                marital_val: "Single",
+                nat_label: "Nationality:",
+                nat_val: "Syrian",
+                height_label: "Height:",
+                height_val: "165 cm",
+                license_label: "Driver's License:",
+                license_val: "Not yet",
+                sec_about: "About Me & Competencies",
+                skill1_title: "About Me",
+                skill1_desc: "I am a dedicated and solution-oriented professional who quickly grasps new concepts, highly motivated and enthusiastic. Always polite, helpful, and goal-oriented. I work independently and reliably with a strong thirst for knowledge and perseverance.",
+                skill2_title: "Professional Competencies",
+                skill2_desc: "At plista GmbH, I developed widgets, integrated APIs, and collaborated closely with teams to deliver digital advertising and content recommendation solutions for international clients. My experience with web technologies, API integration, JavaScript, TypeScript, Angular, Node.js, and relational databases forms a solid foundation for building scalable systems.",
+                skill3_title: "Technical Expertise",
+                skill3_desc: "Physicist and IT Specialist for Application Development with five years of experience in software development.<br><strong>Technical Skills:</strong> Angular Material UI Component Library, NgRx, MS Visual Studio Code, MySQL Server, Postman, GitLab, Docker, Linux, JavaScript, PHP.<br><strong>IT Tools:</strong> Docker, JIRA",
+                skill4_title: "Social & Organizational Skills",
+                skill4_desc: "Deep understanding of multicultural workplaces. Organization of logistical workflows. Efficient time management.",
+                skill5_title: "Personal Values & Work Ethic",
+                skill5_desc: "I place high value on respect, trust, appreciation, and reliability. My work style is characterized by independence, solution orientation, curiosity, and persistence.",
+                sec_exp: "Professional Experience",
+                exp1_date: "2023 – Present",
+                exp1_company: "Various Companies, Berlin",
+                exp1_role: "Career Orientation",
+                exp1_list: "<li>Training in Aircraft Ground Handling - TÜV Rheinland Akademie</li><li>Self-directed learning in IT Support and System Integration</li><li>Job application activities and career coaching</li>",
+                exp2_role: "Junior Integration Engineer (Full-time)",
+                exp2_list: "<li>Creation and customization of widgets using TypeScript, Angular, SQL, HTML, CSS, and JavaScript on client websites</li><li>Technical support for publishers, including consulting and troubleshooting during widget integration</li><li>Close collaboration with Technical Account Managers and Publisher Support using Jira to ensure successful integration in international markets</li><li>Participation in side projects focusing on Angular, Frontend/Backend development, API integration, Docker, PHP, and SQL</li>",
+                exp3_company: "Damascus University, Damascus",
+                exp3_role: "Physics Lab Technician",
+                exp3_list: "<li>Designing and conducting experiments to test hypotheses and gain scientific insights</li><li>Systematic collection, analysis, and interpretation of data to draw sound conclusions</li>",
+                exp4_company: "Various Companies, Damascus",
+                exp4_role: "Professional Activities & Volunteering during Studies",
+                exp4_list: "<li>Carpenter and electrical assistant</li><li>Office administration</li><li>Warehouse operations in automotive trade</li><li>Assistant to a shirt tailor</li>",
+                sec_edu: "Education & Training",
+                edu1_role: "Certificate – Training in Aircraft Ground Handling",
+                edu1_list: "<li>Airport structure, IATA/ICAO regulations</li><li>Aircraft fleet knowledge</li><li>Certificate: Dangerous Goods Regulation PK H</li><li>Background check according to §7 Para. 1 No. 1 LuftSiG</li><li>Ramp Safety, occupational and fire safety</li><li>Labeling & First Aid certificate</li>",
+                edu2_role: "Certificate – Web Development Training",
+                edu2_list: "<li>Fundamentals of Web Development (384 units) - HTML, CSS, JavaScript, jQuery, AJAX</li><li>Advanced Web Development (768 units) - TypeScript, React, WordPress, MongoDB, MySQL</li><li>German as a Foreign Language for Programmers (288 units)</li><li>Internship (480 units)</li>",
+                edu3_company: "Damascus University, Damascus",
+                edu3_role: "Bachelor's Degree in Physics (73.61% Good - 2.9 GPA)",
+                edu3_list: "<li>Physics Fundamentals — Mechanics, Electronics, Electromagnetism, Thermodynamics, Optics, Molecular, Quantum, and Solid-State Physics</li><li>Analytical problem solving and mathematical modeling</li><li>Experimental Physics — Conducting experiments, measurements, and computational data evaluation</li>",
+                edu4_company: "Alsaade School, Damascus",
+                edu4_role: "General Higher Education Entrance Qualification (Grade 209/240 – 87.08% - 1.6 GPA)",
+                sec_lang: "Languages",
+                lang_list: "<li><strong>German:</strong> B2 (Good)</li><li><strong>English:</strong> Very Good</li><li><strong>Arabic:</strong> Native</li>",
+                sec_int: "Interests",
+                int_desc: "Recreational sports (cycling, table tennis), reading newspapers, E-Sports, traveling, cinema",
+                gate_msg: "Personal information is protected",
+                gate_placeholder: "Password",
+                gate_btn: "Show",
+                gate_error: "Incorrect password!",
+            },
+            ar: {
+                nav_about: "نبذة عني",
+                nav_exp: "الخبرات العملية",
+                nav_edu: "التعليم",
+                nav_lang: "اللغات",
+                name: "عبد الله نصري",
+                role: "مهندس تكامل أنظمة (Integrationsingenieur)",
+                personal_title: "البيانات الشخصية",
+                dob_label: "تاريخ الميلاد:",
+                dob_val: "21.01.1991",
+                pob_label: "مكان الميلاد:",
+                pob_val: "الرياض",
+                marital_label: "الحالة الاجتماعية:",
+                marital_val: "أعزب",
+                nat_label: "الجنسية:",
+                nat_val: "سوري",
+                height_label: "الطول:",
+                height_val: "165 سم",
+                license_label: "رخصة القيادة:",
+                license_val: "قيد التحضير",
+                sec_about: "نبذة عني والكفاءات",
+                skill1_title: "نبذة عني",
+                skill1_desc: "محترف ملتزم وموجه نحو إيجاد الحلول، أستوعب المفاهيم الجديدة بسرعة، وأتمتع بحماس ودافعية عالية. أتميز باللباقة، روح التعاون، والعمل باستقلالية وموثوقية مع شغف مستمر بالتعلم والمثابرة.",
+                skill2_title: "الكفاءات المهنية",
+                skill2_desc: "في شركة plista GmbH، قمت بتطوير الأدوات البرمجية (Widgets)، وربط واجهات برمجة التطبيقات (APIs)، والعمل عن كثب مع الفرق لتقديم حلول الإعلانات الرقمية وتوصيات المحتوى للعملاء الدوليين. خبرتي في تقنيات الويب، JavaScript, TypeScript, Angular, Node.js وقواعد البيانات العلائقية تشكل أساساً متيناً لبناء أنظمة قابلة للتوسع.",
+                skill3_title: "المهارات التقنية التخصصية",
+                skill3_desc: "فيزيائي ومطور برمجيات وتطبيقات بخبرة خمس سنوات في تطوير البرمجيات.<br><strong>المعرفة التقنية:</strong> مكتبة Angular Material، NgRx، MS Visual Studio Code، MySQL Server، Postman، GitLab، Docker، Linux، JavaScript، PHP.<br><strong>أدوات تكنولوجيا المعلومات:</strong> Docker، JIRA",
+                skill4_title: "المهارات الاجتماعية والتنظيمية",
+                skill4_desc: "فهم عميق لبيئات العمل متعددة الثقافات. تنظيم العمليات اللوجستية. إدارة الوقت بكفاءة عالية.",
+                skill5_title: "القيم الشخصية وأسلوب العمل",
+                skill5_desc: "أولي أهمية كبيرة للاحترام المتبادل، الثقة، التقدير، والموثوقية. يتميز أسلوب عملي بالاستقلالية، التركيز على الحلول، حب الاستطلاع، والمثابرة.",
+                sec_exp: "المسار المهني والخبرات",
+                exp1_date: "2023 – حتى الآن",
+                exp1_company: "شركات متنوعة، برلين",
+                exp1_role: "التوجيه المهني والتطوير الذاتي",
+                exp1_list: "<li>تدريب مهني في مجال المناولة الأرضية للطائرات - أكاديمية TÜV Rheinland</li><li>تعلم ذاتي في مجال دعم تكنولوجيا المعلومات وتكامل الأنظمة</li><li>أنشطة التقديم الوظيفي والتدريب المهني</li>",
+                exp2_role: "مهندس تكامل أنظمة مبتدئ (دوام كامل)",
+                exp2_list: "<li>إنشاء وتخصيص الأدوات البرمجية (Widgets) باستخدام TypeScript و Angular و SQL و HTML و CSS و JavaScript ضمن مواقع العملاء</li><li>تقديم الدعم الفني للناشرين، بما في ذلك الاستشارات وحل المشكلات أثناء عمليات الربط</li><li>التعاون الوثيق مع مديري الحسابات التقنية وفريق الدعم باستخدام Jira لضمان نجاح التكامل في الأسواق الدولية</li><li>المشاركة في مشاريع جانبية تركز على Angular وتطوير الواجهات الأمامية والخلفية وربط APIs و Docker و PHP و SQL</li>",
+                exp3_company: "جامعة دمشق، دمشق",
+                exp3_role: "فني مختبر فيزياء",
+                exp3_list: "<li>تصميم وإجراء التجارب العلمية لاختبار الفرضيات واستخلاص النتائج</li><li>جمع البيانات وتحليلها وتفسيرها بشكل منهجي للوصول إلى استنتاجات دقيقة</li>",
+                exp4_company: "شركات متنوعة، دمشق",
+                exp4_role: "أنشطة مهنية وأعمال تطوعية أثناء الدراسة الجامعية",
+                exp4_list: "<li>نجار ومساعد كهربائي</li><li>أعمال مكتبية وإدارية</li><li>أعمال المستودعات في تجارة السيارات</li><li>مساعد خياط قمصان</li>",
+                sec_edu: "التعليم والتدريب المهني",
+                edu1_role: "شهادة إتمام – تدريب في المناولة الأرضية للطائرات",
+                edu1_list: "<li>هيكلية المطارات ولوائح IATA/ICAO</li><li>معرفة أساطيل الطائرات</li><li>شهادة التعامل مع البضائع الخطرة (Dangerous Goods Regulation PK H)</li><li>التدقيق الأمني وفقاً لقانون أمن الطيران الألماني (§7 LuftSiG)</li><li>سلامة الساحة (Ramp Safety)، السلامة المهنية والوقاية من الحرائق</li><li>شهادة الإسعافات الأولية</li>",
+                edu2_role: "شهادة إتمام – تدريب مطور ويب (Web Developer)",
+                edu2_list: "<li>أساسيات تطوير الويب (384 ساعة دراسية) - HTML, CSS, JavaScript, jQuery, AJAX</li><li>معرفة متعمقة في تطوير الويب (768 ساعة دراسية) - TypeScript, React, WordPress, MongoDB, MySQL</li><li>اللغة الألمانية للمبرمجين (288 ساعة دراسية)</li><li>تدريب عملي (480 ساعة)</li>",
+                edu3_company: "جامعة دمشق، دمشق",
+                edu3_role: "درجة البكالوريوس في الفيزياء (73.61% جيد - معدل 2.9)",
+                edu3_list: "<li>أساسيات الفيزياء — الميكانيكا، الإلكترونيات، الكهرومغناطيسية، الديناميكا الحرارية، البصريات، الفيزياء الجزيئية، ميكانيكا الكم، وفيزياء الحالة الصلبة</li><li>حل المشكلات التحليلي والنمذجة الرياضية</li><li>الفيزياء التجريبية — إجراء التجارب والقياسات وتحليل البيانات حاسوبياً</li>",
+                edu4_company: "مدرسة السعادة، دمشق",
+                edu4_role: "الشهادة الثانوية العامة (المجموع 209/240 – 87.08%)",
+                sec_lang: "اللغات",
+                lang_list: "<li><strong>الألمانية:</strong> مستوى B2 (جيد)</li><li><strong>الإنجليزية:</strong> جيد جداً</li><li><strong>العربية:</strong> اللغة الأم</li>",
+                sec_int: "الاهتمامات والهوايات",
+                int_desc: "الرياضات الترفيهية (ركوب الدراجات، تنس الطاولة)، قراءة الصحف، الرياضات الإلكترونية، السفر، السينما",
+                gate_msg: "المعلومات الشخصية محمية ومغلقة",
+                gate_placeholder: "كلمة المرور",
+                gate_btn: "عرض",
+                gate_error: "كلمة المرور غير صحيحة!",
+            }
+        };
+
+        // دالة تغيير اللغة والاتجاه
+        // دالة تغيير اللغة والاتجاه وتحديث النصوص والقائمة المخصصة
+        function setLanguage(lang) {
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', lang);
+            htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        
+            // تحديث النص الظاهر في زر القائمة المنسدلة للغة
+            document.getElementById('currentLangText').textContent = lang.toUpperCase();
+        
+            // تطبيق الترجمات على جميع العناصر التي تحمل خاصية data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        
+            localStorage.setItem('preferredLang', lang);
+        
+            // تحديث البيانات القادمة من قاعدة البيانات فوراً إذا كانت معروضة
+            if (typeof window.renderSecuredData === 'function') {
+                window.renderSecuredData();
+            }
+        }
+   
+        // دوال التحكم بالقوائم المنسدلة المخصصة
+        function toggleDropdown(dropdownId, event) {
+            event.stopPropagation();
+            const dropdowns = document.querySelectorAll('.custom-dropdown');
+            dropdowns.forEach(d => {
+                if (d.id === dropdownId) {
+                    d.classList.toggle('active');
+                } else {
+                    d.classList.remove('active');
+                }
+            });
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.custom-dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        }
+
+        // إغلاق القوائم عند النقر في أي مكان خارجها
+        window.addEventListener('click', () => {
+            closeAllDropdowns();
+        });
+
+        // تعديل دالة تغيير الثيم لتحديث الأيقونة في الزر المخصص
+        const originalChangeTheme = changeTheme;
+        changeTheme = function(theme) {
+            originalChangeTheme(theme);
+            const iconHtml = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            document.getElementById('currentThemeText').innerHTML = iconHtml;
+        };
+      
+        // دالة تغيير الثيم وتحديث الأيقونة في القائمة المخصصة
+        function changeTheme(theme) {
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('data-theme', theme);
+            
+            // تحديث الأيقونة والنص داخل زر القائمة المنسدلة للثيم
+            const themeText = document.getElementById('currentThemeText');
+            if (theme === 'dark') {
+                themeText.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeText.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            localStorage.setItem('preferredTheme', theme);
+        }
+
+        // تحديث ساعة برلين تلقائياً
+        function updateBerlinClock() {
+            const now = new Date();
+            const options = { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false };
+            const timeString = new Intl.DateTimeFormat([], options).format(now);
+            document.getElementById('BerlinClock').textContent = timeString;
+        }
+        setInterval(updateBerlinClock, 1000);
+        updateBerlinClock();
+
+        // تأثيرات التمرير (شريط التقدم + زر الصعود + إظهار الأقسام)
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            const scrollBtn = document.getElementById("scrollTopBtn");
+            scrollBtn.style.display = winScroll > 300 ? "block" : "none";
+
+            revealSections();
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function revealSections() {
+            const sections = document.querySelectorAll('section');
+            const triggerBottom = window.innerHeight * 0.88;
+            sections.forEach(sec => {
+                const top = sec.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    sec.classList.add('visible');
+                }
+            });
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'de';
+            setLanguage(savedLang);
+
+            const savedTheme = localStorage.getItem('preferredTheme') || 'light';
+            changeTheme(savedTheme);
+
+            revealSections();
+        });
+    </script>
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBKsP-f0O6WBYSWses0IHprj3MOuWxLRHk",
+        authDomain: "ancloud-na.firebaseapp.com",
+        projectId: "ancloud-na",
+        storageBucket: "ancloud-na.firebasestorage.app",
+        messagingSenderId: "155494378936",
+        appId: "1:155494378936:web:1ccc3df687b52b8fe4734d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. متغير عام لحفظ البيانات بعد جلبها (لكي نستخدمها عند تغيير اللغة لاحقاً دون طلب جديد)
+    let cachedSecuredData = null;
+
+    // 2. قاموس ترجمة القيم القادمة من قاعدة البيانات
+    const dbValuesDictionary = {
+      //  "Verheiratet": { de: "Verheiratet", en: "Married", ar: "متزوج" },
+      "Ledig": { de: "Ledig", en: "Single", ar: "أعزب" },
+      "Syrer": { de: "Syrer", en: "Syrian", ar: "سوري" },
+      "Riad": { de: "Riad", en: "Riyadh", ar: "الرياض" },
+      "Noch nicht": { de: "Noch nicht", en: "Not yet", ar: "ليس بعد" }
+    };
+
+    // 3. دالة ترجمة القيم بناءً على لغة الصفحة الحالية
+    function translateDbValue(val) {
+        if (!val) return '';
+        const lang = document.documentElement.lang || 'de';
+        return (dbValuesDictionary[val] && dbValuesDictionary[val][lang]) ? dbValuesDictionary[val][lang] : val;
+    }
+
+    // 4. الدالة الثانية: مسؤولة عن عرض وتحديث وترجمة البيانات في الصفحة
+    window.renderSecuredData = function() {
+        if (!cachedSecuredData) return;
+
+        // تعبئة البيانات الثابتة
+        document.getElementById('dob_val').innerText = cachedSecuredData.dob || '';
+        document.getElementById('height_val').innerText = cachedSecuredData.height || '';
+        document.getElementById('address_val').innerText = cachedSecuredData.address || '';
+        document.getElementById('phone_val').innerText = cachedSecuredData.phone || '';
+
+        // تعبئة وترجمة البيانات المتغيرة حسب اللغة
+        document.getElementById('pob_val').innerText = translateDbValue(cachedSecuredData.pob);
+        document.getElementById('marital_val').innerText = translateDbValue(cachedSecuredData.marital);
+        document.getElementById('nat_val').innerText = translateDbValue(cachedSecuredData.nationality);
+        document.getElementById('license_val').innerText = translateDbValue(cachedSecuredData.license);
+    };
+
+    // 5. دالة فتح القفل والتحقق من كلمة المرور
+    async function unlockDetails() {
+        const password = document.getElementById('db-password').value.trim();
+        const errorMsg = document.getElementById('error-msg');
+
+        try {
+            const docRef = doc(db, "secured_info", password);
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                // حفظ البيانات في الذاكرة المؤقتة
+                cachedSecuredData = docSnap.data();
+
+                // إخفاء رسالة الخطأ وعرض أقسام البيانات
+                errorMsg.style.display = 'none';
+                document.getElementById('address-item').style.display = 'block';
+                document.getElementById('phone-item').style.display = 'block';
+                document.getElementById('personal-info-display').style.display = 'grid';
+                document.getElementById('password-gate').style.display = 'none';
+
+                // عرض وترجمة البيانات لأول مرة
+                window.renderSecuredData();
+
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        } catch (error) {
+            console.error("خطأ في الاتصال:", error);
+            errorMsg.style.display = 'block';
+        }
+    }
+    window.unlockDetails = unlockDetails;
+    </script>
+  
+</body>
+</html>
+
