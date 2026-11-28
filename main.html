@@ -9,15 +9,16 @@
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
 <!-- خطوط Google (Cairo للعربية و Inter للغات اللاتينية) -->
     <!-- <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">-->
-    
-    <link rel="stylesheet" href="css/all.min.css">
-<link rel="stylesheet" href="css/fontawesome.min.css">
-
-<link rel="stylesheet" href="css/svg.min.css">
-<link rel="stylesheet" href="css/v4-font-face.min.css">
-<link rel="stylesheet" href="css/v4-shims.min.css">
-<link rel="stylesheet" href="v5-font-face.min.css">
-
+    <!--
+   	 
+	
+	<link rel="stylesheet" href="css/solid.min.css">
+	<link rel="stylesheet" href="css/svg.min.css">
+	<link rel="stylesheet" href="css/v4-font-face.min.css"> 
+	<link rel="stylesheet" href="css/v4-shims.min.css"> 
+	<link rel="stylesheet" href="v5-font-face.min.css"> -->
+	<link rel="stylesheet" href="css/all.min.css">
+	<link rel="stylesheet" href="css/fontawesome.min.css"> 
     <link rel="stylesheet" href="webfonts/fa-brands-400.woff2">
     <link rel="stylesheet" href="webfonts/fa-regular-400.woff2">
     <link rel="stylesheet" href="webfonts/fa-solid-900.woff2">
@@ -117,6 +118,8 @@
             gap: 12px;
             list-style: none;
             flex-wrap: wrap;
+            justify-content: center;
+            flex-direction: row-reverse;
         }
 
         .nav-links a {
@@ -138,6 +141,9 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex-direction: row-reverse;
         }
 
         /* تنسيق القوائم المنسدلة والعناصر الجديدة */
@@ -489,7 +495,7 @@
         @media (max-width: 768px) {
             body {
                 padding: 10px;
-                padding-top: 150px;
+                padding-top: 175px;
             }
 
             .nav-content {
