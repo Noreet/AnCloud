@@ -7,7 +7,7 @@
     
     <!-- FontAwesome للأيقونات -->
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
-<!-- خطوط Google (Cairo للعربية و Inter للغات اللاتينية) -->
+	<!-- خطوط Google (Cairo للعربية و Inter للغات اللاتينية) -->
     <!-- <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">-->
     <!--
    	 
@@ -217,13 +217,13 @@
             overflow: hidden;
         }
 
-	.dropdown-menu-pages {
-	   min-width: 138px;
-	}
+		.dropdown-menu-pages {
+		   min-width: 138px;
+		}
 
-	.dropdown-menu-pages a {
-	  text-decoration: none;	
-	}
+		.dropdown-menu-pages a {
+		  text-decoration: none;	
+		}
 
         .custom-dropdown.active .dropdown-menu {
             display: block;
@@ -264,9 +264,9 @@
         }
 
         .profile-img {
-	    max-width: 800px;
-	    max-height: 200px;
-	    border-radius: 1%;
+		   max-width: 800px;
+		   max-height: 200px;
+		   border-radius: 1%;
             object-fit: cover;
             border: 4px solid var(--primary-color);
             margin-bottom: 15px;
@@ -329,7 +329,6 @@
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 40px;
-            display: none;
         }
 
         .personal-details h3 {
@@ -340,6 +339,34 @@
             margin-bottom: 8px;
         }
 
+		/* Style for the tooltip box */
+		.personal-details-info {
+			visibility: hidden;
+			opacity: 0;
+			position: absolute;
+			bottom: 125%; /* Positions the box above the icon */
+			left: 50%;
+			transform: translateX(-50%);
+			width: 280px;
+			padding: 10px;
+			background-color: var(--bg-card);
+			color: var(--text-main);
+			border: 1px solid var(--border-color);
+			border-radius: 6px;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+			transition: opacity 0.3s ease, visibility 0.3s ease;
+			z-index: 10;
+			font-size: 14px;
+			text-align: left;
+		}
+
+		/* Show the tooltip on hover OR when the icon is focused/clicked (works well for touch/mobile if tabindex is set) */
+		.tooltip-container:hover .personal-details-info,
+		.tooltip-container:focus-within .personal-details-info {
+			visibility: visible;
+			opacity: 1;
+		}
+		
         /* الأقسام الرئيسية */
         section {
             margin-bottom: 45px;
@@ -544,6 +571,8 @@
             <button class="dropdown-toggle" onclick="toggleDropdown('pagesDropdown', event)">
                 <span>projects</span>
                 <i class="fas fa-chevron-down"></i>
+		<i class="fa-solid fa-lock"></i>
+		<i class="fa-solid fa-lock-open"></i>
             </button>
 
             <div class="dropdown-menu dropdown-menu-pages">
@@ -633,9 +662,21 @@
 
         <!-- صندوق طلب كلمة المرور -->
         <div class="personal-details" id="password-gate">
-            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
-            <div style="grid-column: 1 / -1; text-align: center; padding: 15px;">
-                <p style="margin-bottom: 10px;" data-i18n="gate_msg">Persönliche Daten sind geschützt</p>
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3> 
+            <div style="grid-column: 1 / -1; text-align: center; padding: 15px; position: relative;">
+			<!--
+                <p style="margin-bottom: 10px;" class="personal-details-info" data-i18n="gate_msg">Persönliche Daten sind geschützt</p>
+		       <i class="fa-solid fa-unlock"></i>
+		       <i class="fa-solid fa-circle-info" style="cursor: pointer;"></i>
+			-->   
+			<!-- Info icon wrapper with the tooltip inside -->
+				<div class="tooltip-container" style="display: inline-block; position: relative; margin-bottom: 10px;">
+					<i class="fa-solid fa-circle-info" tabindex="0" style="cursor: pointer;"></i>
+					<i class="fa-solid fa-unlock"></i>
+					<p class="personal-details-info" data-i18n="gate_msg">Die persönlichen Angaben und Projektlinks in der Navigationsleiste sind passwortgeschützt. Bitte kontaktieren Sie mich, wenn Sie den Zugriff darauf freischalten möchten, oder verwenden Sie das Passwort, das Ihnen zusammen mit dem Bewerbungsschreiben zugesandt wurde.</p>
+				</div>
+			   
+			   
                 <input type="password" id="db-password" data-i18n-placeholder="gate_placeholder" placeholder="Passwort" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); margin-inline-end: 8px; margin-bottom: 10px;">
                 <button onclick="unlockDetails()" style="padding: 8px 15px; background: var(--primary-color); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;" data-i18n="gate_btn">Anzeigen</button>
                 <p id="error-msg" style="color: var(--secondary-color); margin-top: 10px; display: none;" data-i18n="gate_error">Falsches Passwort!</p>
@@ -643,7 +684,7 @@
         </div>
 
         <!-- عرض البيانات الشخصية (مخفي افتراضياً) -->
-        <div class="personal-details" id="personal-info-display" style="display: none;">
+        <div class="personal-details" id="personal-info-display" style="display: grid;">
             <h3 data-i18n="personal_title">Persönliche Angaben</h3>
             <div><strong data-i18n="dob_label">Geburtsdatum:</strong> <span id="dob_val"></span></div>
             <div><strong data-i18n="pob_label">Geburtsort:</strong> <span id="pob_val"></span></div>
@@ -830,18 +871,7 @@
                 name: "Abdullah Nasri",
                 role: "Integrationsingenieur",
                 personal_title: "Persönliche Angaben",
-                dob_label: "Geburtsdatum:",
-                dob_val: "21.01.1991",
-                pob_label: "Geburtsort:",
-                pob_val: "Riad",
-                marital_label: "Familienstand:",
-                marital_val: "Ledig",
-                nat_label: "Staatsangehörigkeit:",
-                nat_val: "Syrer",
-                height_label: "Größe:",
-                height_val: "165 cm",
-                license_label: "Führerschein:",
-                license_val: "Noch nicht",
+
                 sec_about: "Über mich & Kompetenzen",
                 skill1_title: "Über mich",
                 skill1_desc: "Ich bin ein engagierter und lösungsorientierter Profi, der schnell neue Konzepte erfasst, hoch motiviert und begeistert ist. Ich bin stets höflich, hilfsbereit und zielorientiert. Ich arbeite selbstständig und zuverlässig und habe einen starken Wissensdurst sowie Ausdauer.",
@@ -880,7 +910,7 @@
                 lang_list: "<li><strong>Deutsch:</strong> B2 gut</li><li><strong>Englisch:</strong> sehr gut</li><li><strong>Arabisch:</strong> Muttersprache</li>",
                 sec_int: "Interessen",
                 int_desc: "Freizeitsport (Rad fahren, Tischtennis), Die Zeitung lesen, E-Sport, Reisen, Kino",
-                gate_msg: "Persönliche Daten sind geschützt",
+                gate_msg: "Die persönlichen Angaben und Projektlinks in der Navigationsleiste sind passwortgeschützt. Bitte kontaktieren Sie mich, wenn Sie den Zugriff darauf freischalten möchten, oder verwenden Sie das Passwort, das Ihnen zusammen mit dem Bewerbungsschreiben zugesandt wurde.",
                 gate_placeholder: "Passwort",
                 gate_btn: "Anzeigen",
                 gate_error: "Falsches Passwort!",
@@ -893,18 +923,7 @@
                 name: "Abdullah Nasri",
                 role: "Integration Engineer",
                 personal_title: "Personal Details",
-                dob_label: "Date of Birth:",
-                dob_val: "21.01.1991",
-                pob_label: "Place of Birth:",
-                pob_val: "Riyadh",
-                marital_label: "Marital Status:",
-                marital_val: "Single",
-                nat_label: "Nationality:",
-                nat_val: "Syrian",
-                height_label: "Height:",
-                height_val: "165 cm",
-                license_label: "Driver's License:",
-                license_val: "Not yet",
+
                 sec_about: "About Me & Competencies",
                 skill1_title: "About Me",
                 skill1_desc: "I am a dedicated and solution-oriented professional who quickly grasps new concepts, highly motivated and enthusiastic. Always polite, helpful, and goal-oriented. I work independently and reliably with a strong thirst for knowledge and perseverance.",
@@ -943,7 +962,7 @@
                 lang_list: "<li><strong>German:</strong> B2 (Good)</li><li><strong>English:</strong> Very Good</li><li><strong>Arabic:</strong> Native</li>",
                 sec_int: "Interests",
                 int_desc: "Recreational sports (cycling, table tennis), reading newspapers, E-Sports, traveling, cinema",
-                gate_msg: "Personal information is protected",
+                gate_msg: "The personal information and project links in the navigation bar are password-protected. Please contact me if you would like to unlock them, or use the password that was sent to you along with the application letter.",
                 gate_placeholder: "Password",
                 gate_btn: "Show",
                 gate_error: "Incorrect password!",
@@ -956,18 +975,7 @@
                 name: "عبد الله نصري",
                 role: "مهندس تكامل أنظمة (Integrationsingenieur)",
                 personal_title: "البيانات الشخصية",
-                dob_label: "تاريخ الميلاد:",
-                dob_val: "21.01.1991",
-                pob_label: "مكان الميلاد:",
-                pob_val: "الرياض",
-                marital_label: "الحالة الاجتماعية:",
-                marital_val: "أعزب",
-                nat_label: "الجنسية:",
-                nat_val: "سوري",
-                height_label: "الطول:",
-                height_val: "165 سم",
-                license_label: "رخصة القيادة:",
-                license_val: "قيد التحضير",
+
                 sec_about: "نبذة عني والكفاءات",
                 skill1_title: "نبذة عني",
                 skill1_desc: "محترف ملتزم وموجه نحو إيجاد الحلول، أستوعب المفاهيم الجديدة بسرعة، وأتمتع بحماس ودافعية عالية. أتميز باللباقة، روح التعاون، والعمل باستقلالية وموثوقية مع شغف مستمر بالتعلم والمثابرة.",
@@ -1006,7 +1014,7 @@
                 lang_list: "<li><strong>الألمانية:</strong> مستوى B2 (جيد)</li><li><strong>الإنجليزية:</strong> جيد جداً</li><li><strong>العربية:</strong> اللغة الأم</li>",
                 sec_int: "الاهتمامات والهوايات",
                 int_desc: "الرياضات الترفيهية (ركوب الدراجات، تنس الطاولة)، قراءة الصحف، الرياضات الإلكترونية، السفر، السينما",
-                gate_msg: "المعلومات الشخصية محمية ومغلقة",
+                gate_msg: "المعلومات الشخصية وروابط المشاريع الموجودة في شريط التنقل محمية بكلمة مرور. يرجى الاتصال بي إذا كنت ترغب في فتحها، أو استخدام كلمة المرور التي أُرسلت إليك مع خطاب التقديم.",
                 gate_placeholder: "كلمة المرور",
                 gate_btn: "عرض",
                 gate_error: "كلمة المرور غير صحيحة!",
@@ -1157,7 +1165,7 @@
 
     // 2. قاموس ترجمة القيم القادمة من قاعدة البيانات
     const dbValuesDictionary = {
-      //  "Verheiratet": { de: "Verheiratet", en: "Married", ar: "متزوج" },
+      "Verheiratet": { de: "Verheiratet", en: "Married", ar: "متزوج" },
       "Ledig": { de: "Ledig", en: "Single", ar: "أعزب" },
       "Syrer": { de: "Syrer", en: "Syrian", ar: "سوري" },
       "Riad": { de: "Riad", en: "Riyadh", ar: "الرياض" },
@@ -1203,9 +1211,10 @@
 
                 // إخفاء رسالة الخطأ وعرض أقسام البيانات
                 errorMsg.style.display = 'none';
-                document.getElementById('address-item').style.display = 'block';
-                document.getElementById('phone-item').style.display = 'block';
-                document.getElementById('personal-info-display').style.display = 'grid';
+               // document.getElementById('address-item').style.display = 'block';
+               // document.getElementById('phone-item').style.display = 'block';
+               // document.getElementById('personal-info-display').style.display = 'grid';
+               // document.getElementById('pagesDropdown').style.display = 'block';
                 document.getElementById('password-gate').style.display = 'none';
 
                 // عرض وترجمة البيانات لأول مرة
