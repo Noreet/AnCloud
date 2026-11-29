@@ -569,10 +569,10 @@
                     <!-- Pages Dropdown -->
         <div class="custom-dropdown" id="pagesDropdown">
             <button class="dropdown-toggle" onclick="toggleDropdown('pagesDropdown', event)">
-                <span>projects</span>
-                <i class="fas fa-chevron-down"></i>
-		<i class="fa-solid fa-lock"></i>
-		<i class="fa-solid fa-lock-open"></i>
+				<span>projects</span>
+				<i class="fas fa-chevron-down"></i>
+				<i class="fa-solid fa-lock"></i>
+				<i class="fa-solid fa-lock-open" style="display: none"></i>
             </button>
 
             <div class="dropdown-menu dropdown-menu-pages">
@@ -678,13 +678,13 @@
 			   
 			   
                 <input type="password" id="db-password" data-i18n-placeholder="gate_placeholder" placeholder="Passwort" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); margin-inline-end: 8px; margin-bottom: 10px;">
-                <button onclick="unlockDetails()" style="padding: 8px 15px; background: var(--primary-color); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;" data-i18n="gate_btn">Anzeigen</button>
+                <button onclick="showDetails()" style="padding: 8px 15px; background: var(--primary-color); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;" data-i18n="gate_btn">Anzeigen</button>
                 <p id="error-msg" style="color: var(--secondary-color); margin-top: 10px; display: none;" data-i18n="gate_error">Falsches Passwort!</p>
             </div>
         </div>
 
         <!-- عرض البيانات الشخصية (مخفي افتراضياً) -->
-        <div class="personal-details" id="personal-info-display" style="display: grid;">
+        <div class="personal-details" id="personal-info-display" style="display: none;">
             <h3 data-i18n="personal_title">Persönliche Angaben</h3>
             <div><strong data-i18n="dob_label">Geburtsdatum:</strong> <span id="dob_val"></span></div>
             <div><strong data-i18n="pob_label">Geburtsort:</strong> <span id="pob_val"></span></div>
@@ -862,7 +862,8 @@
 
     <script>
         // قاموس الترجمة (ألماني، إنجليزي، عربي)
-        const translations = {
+        
+		const translations = {
             de: {
                 nav_about: "Über mich",
                 nav_exp: "Werdegang",
@@ -1051,12 +1052,14 @@
         function toggleDropdown(dropdownId, event) {
             event.stopPropagation();
             const dropdowns = document.querySelectorAll('.custom-dropdown');
+		   const dropdownPages = document.querySelector('.dropdown-menu-pages').className;
             dropdowns.forEach(d => {
-                if (d.id === dropdownId) {
-                    d.classList.toggle('active');
-                } else {
-                    d.classList.remove('active');
-                }
+				if (d.id === dropdownId && d["lastElementChild"].className != dropdownPages) {
+					d.classList.toggle('active');}
+				else if(d.id === dropdownId && d["lastElementChild"].className === dropdownPages && cachedSecuredData) {
+					d.classList.toggle('active');
+				}	
+                  else {d.classList.remove('active');}
             });
         }
 
@@ -1162,7 +1165,9 @@
 
     // 1. متغير عام لحفظ البيانات بعد جلبها (لكي نستخدمها عند تغيير اللغة لاحقاً دون طلب جديد)
     let cachedSecuredData = null;
-
+	window.cachedSecuredData = cachedSecuredData;
+	
+/*
     // 2. قاموس ترجمة القيم القادمة من قاعدة البيانات
     const dbValuesDictionary = {
       "Verheiratet": { de: "Verheiratet", en: "Married", ar: "متزوج" },
@@ -1182,7 +1187,7 @@
     // 4. الدالة الثانية: مسؤولة عن عرض وتحديث وترجمة البيانات في الصفحة
     window.renderSecuredData = function() {
         if (!cachedSecuredData) return;
-
+		console.log(cachedSecuredData);
         // تعبئة البيانات الثابتة
         document.getElementById('dob_val').innerText = cachedSecuredData.dob || '';
         document.getElementById('height_val').innerText = cachedSecuredData.height || '';
@@ -1195,8 +1200,9 @@
         document.getElementById('nat_val').innerText = translateDbValue(cachedSecuredData.nationality);
         document.getElementById('license_val').innerText = translateDbValue(cachedSecuredData.license);
     };
-
+*/
     // 5. دالة فتح القفل والتحقق من كلمة المرور
+/*	
     async function unlockDetails() {
         const password = document.getElementById('db-password').value.trim();
         const errorMsg = document.getElementById('error-msg');
@@ -1211,10 +1217,10 @@
 
                 // إخفاء رسالة الخطأ وعرض أقسام البيانات
                 errorMsg.style.display = 'none';
-               // document.getElementById('address-item').style.display = 'block';
-               // document.getElementById('phone-item').style.display = 'block';
-               // document.getElementById('personal-info-display').style.display = 'grid';
-               // document.getElementById('pagesDropdown').style.display = 'block';
+                document.getElementById('address-item').style.display = 'block';
+                document.getElementById('phone-item').style.display = 'block';
+                document.getElementById('personal-info-display').style.display = 'grid';
+                document.getElementById('pagesDropdown').style.display = 'block';
                 document.getElementById('password-gate').style.display = 'none';
 
                 // عرض وترجمة البيانات لأول مرة
@@ -1228,7 +1234,54 @@
             errorMsg.style.display = 'block';
         }
     }
+*/	
+	// function that will bring data when app is start
+/*	
+	async function showDetails() {
+		try {
+			const docSnapDef = await getDoc(doc(db, "2proeet", "2Va6KRy€"));
+			if(docSnapDef.exists()) {console.log(docSnapDef.data());} else { console.log(docSnapDef)}
+		} catch (error) {console.error("خطأ في الاتصال:", error);
+		}	
+	}
+*/
+    async function showDetails() {
+        const password = document.getElementById('db-password').value.trim();
+        const errorMsg = document.getElementById('error-msg');
+		console.log(password);
+        try {
+            const docRef = doc(db, "secured_info", password);
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                // حفظ البيانات في الذاكرة المؤقتة
+                cachedSecuredData = docSnap.data();
+                // إخفاء رسالة الخطأ وعرض أقسام البيانات
+                errorMsg.style.display = 'none';
+                document.getElementById('personal-info-display').style.display = 'none';
+                document.getElementById('pagesDropdown').style.display = 'block';
+                document.getElementById('password-gate').style.display = 'none';
+			  document.querySelector('.fa-lock').style.display = 'none';
+			  document.querySelector('.fa-lock-open').style.display = 'block';	
+
+                // عرض وترجمة البيانات لأول مرة
+                // window.renderSecuredData();
+			  window.cachedSecuredData = cachedSecuredData;
+
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        } catch (error) {
+            console.error("خطأ في الاتصال:", error);
+            errorMsg.style.display = 'block';
+        }
+    };
+	
+    window.showDetails = showDetails;
+	//console.log(showDetails);
+/*	
     window.unlockDetails = unlockDetails;
+	console.log(unlockDetails);
+*/
     </script>
   
 </body>
