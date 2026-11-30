@@ -111,6 +111,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+		   flex-direction: column;
         }
 
         .nav-links {
@@ -119,7 +120,7 @@
             list-style: none;
             flex-wrap: wrap;
             justify-content: center;
-            flex-direction: row-reverse;
+		   padding: 1% 2% 1% 2%;
         }
 
         .nav-links a {
@@ -140,10 +141,9 @@
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            flex-direction: row-reverse;
         }
 
         /* تنسيق القوائم المنسدلة والعناصر الجديدة */
@@ -248,7 +248,7 @@
         /* الحاوية الرئيسية */
         .container {
             max-width: 900px;
-            margin: 0 auto;
+            margin: auto;
             background: var(--bg-container);
             padding: 40px;
             border-radius: 12px;
@@ -521,8 +521,6 @@
         /* التجاوب مع الشاشات الصغيرة */
         @media (max-width: 768px) {
             body {
-                padding: 10px;
-                padding-top: 175px;
             }
 
             .nav-content {
@@ -536,7 +534,7 @@
             }
 
             .container {
-                padding: 15px;
+		       padding: 40px 20px;
             }
 
             .timeline-item {
@@ -616,7 +614,7 @@
                     <span id="BerlinTemp">12°C</span>
                 </div>
 
-                <button class="icon-btn" onclick="window.print()" title="Drucken / PDF"><i class="fas fa-print"></i></button>
+                <button class="icon-btn" onclick="window.print()" style="padding: unset;" title="Drucken / PDF"><i class="fas fa-print"></i></button>
             </div>
         </div>
     </nav>
