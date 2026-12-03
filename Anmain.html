@@ -1287,8 +1287,25 @@
 */
     </script>
 
+  <script>
+  // إحداثيات مدينة برلين (خط العرض وخط الطول)
+  const berlinLat = 52.52;
+  const berlinLon = 13.405;
+
+  // جلب البيانات من Open-Meteo مجاناً وبدون مفتاح API
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${berlinLat}&longitude=${berlinLon}&current=temperature_2m`)
+    .then(response => response.json())
+    .then(data => {
+      const temp = Math.round(data.current.temperature_2m);
+      document.getElementById('BerlinTemp').innerText = `🌡️ Berlin: ${temp}°C`;
+    })
+    .catch(error => {
+      console.error('خطأ في جلب الطقس:', error);
+      document.getElementById('BerlinTemp').innerText = 'Berlin';
+    });
+  </script>
+
   
   
 </body>
 </html>
-
