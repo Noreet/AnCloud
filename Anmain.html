@@ -1263,7 +1263,7 @@
         const errorMsg = document.getElementById('error-msg');
 		console.log(password);
         try {
-            const docRef = doc(db, "secured_info", password);
+            const docRef = doc(db, "2proeet", password);
             const docSnap = await getDoc(docRef);
             if (docSnap.exists()) {
                 // حفظ البيانات في الذاكرة المؤقتة

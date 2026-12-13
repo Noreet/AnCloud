@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الخصوصية والكوكيز</title>
+
+  <!-- 1. يجب أن يعمل هذا السكريبت أولاً قبل أي سكربتات أو موارد خارجية أخرى -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "site_privacy_consent_v1";
+
+      function readConsent() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveConsent(consentObj) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(consentObj));
+        } catch (e) {
+          // في حال فشل التخزين المحلي نكتفي بالحالة في الذاكرة
+        }
+      }
+
+      // منع تحميل أي عناصر تحمل data-privacy-src عند الرفض أو قبل الموافقة
+      function blockOptionalResources() {
+        window.__PRIVACY_BLOCKED__ = true;
+        document.querySelectorAll("[data-privacy-src]").forEach((el) => {
+          el.removeAttribute("src");
+        });
+      }
+
+      // تفعيل الموارد الاختيارية فقط عند الموافقة الصريحة
+      function enableOptionalResources(consent) {
+        if (!consent || !consent.optionalAllowed) {
+          blockOptionalResources();
+          return;
+        }
+        window.__PRIVACY_BLOCKED__ = false;
+        document.querySelectorAll("[data-privacy-src]").forEach((el) => {
+          const targetSrc = el.getAttribute("data-privacy-src");
+          if (targetSrc && !el.getAttribute("src")) {
+            el.setAttribute("src", targetSrc);
+          }
+        });
+      }
+
+      function showRejectedNotice() {
+        const notice = document.getElementById("privacy-rejected-banner");
+        if (notice) {
+          notice.style.display = "block";
+        }
+      }
+
+      function hideModal() {
+        const overlay = document.getElementById("privacy-modal-overlay");
+        if (overlay) {
+          overlay.style.display = "none";
+        }
+      }
+
+      function showModal() {
+        const overlay = document.getElementById("privacy-modal-overlay");
+        if (overlay) {
+          overlay.style.display = "flex";
+        }
+      }
+
+      window.PrivacyGate = {
+        acceptAll: function () {
+          const consent = {
+            decided: true,
+            necessary: true,
+            optionalAllowed: true,
+            timestamp: new Date().toISOString()
+          };
+          saveConsent(consent);
+          hideModal();
+          enableOptionalResources(consent);
+        },
+
+        saveCustom: function () {
+          const optCheckbox = document.getElementById("opt-features-checkbox");
+          const optionalAllowed = !!(optCheckbox && optCheckbox.checked);
+
+          const consent = {
+            decided: true,
+            necessary: true,
+            optionalAllowed: optionalAllowed,
+            timestamp: new Date().toISOString()
+          };
+          saveConsent(consent);
+          hideModal();
+
+          if (optionalAllowed) {
+            enableOptionalResources(consent);
+          } else {
+            blockOptionalResources();
+            showRejectedNotice();
+          }
+        },
+
+        rejectAll: function () {
+          const consent = {
+            decided: true,
+            necessary: true,
+            optionalAllowed: false,
+            timestamp: new Date().toISOString()
+          };
+          saveConsent(consent);
+          hideModal();
+          blockOptionalResources();
+          showRejectedNotice();
+        },
+
+        openSettings: function () {
+          showModal();
+        }
+      };
+
+      // تطبيق الحالة فوراً قبل اكتمال تحميل بقية عناصر الصفحة
+      const existingConsent = readConsent();
+      if (!existingConsent || !existingConsent.decided) {
+        blockOptionalResources();
+      } else if (existingConsent.optionalAllowed) {
+        enableOptionalResources(existingConsent);
+      } else {
+        blockOptionalResources();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const current = readConsent();
+        if (!current || !current.decided) {
+          showModal();
+        } else {
+          hideModal();
+          if (!current.optionalAllowed) {
+            enableOptionalResources(current);
+            showRejectedNotice();
+          } else {
+            enableOptionalResources(current);
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    #privacy-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #privacy-modal-box {
+      background: #ffffff;
+      color: #111827;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    #privacy-modal-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+    #privacy-modal-box p {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .privacy-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .privacy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .privacy-actions button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-accept {
+      background: #0f766e;
+      color: #fff;
+    }
+    .btn-save {
+      background: #1d4ed8;
+      color: #fff;
+    }
+    .btn-reject {
+      background: #b91c1c;
+      color: #fff;
+    }
+    #privacy-rejected-banner {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 12px 16px;
+      margin: 12px;
+      border-radius: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- رسالة تظهر عند رفض الموافقة أو تعطيل الميزات الاختيارية -->
+  <div id="privacy-rejected-banner" role="alert">
+    <strong>تعذّر تفعيل الميزات أو الروابط الاختيارية:</strong> تم رفض الموافقة على الكوكيز/الخصوصية، ولذلك تم إيقاف تشغيل الموارد الاختيارية وعدم إرسال أي بيانات اختيارية. يمكنك تغيير قرارك من
+    <a href="#" onclick="PrivacyGate.openSettings(); return false;">إعدادات الخصوصية</a>
+    أو مراجعة
+    <a href="Datenschutz.html">سياسة الخصوصية</a>.
+  </div>
+
+  <!-- نافذة طلب الموافقة والاختيارات -->
+  <div id="privacy-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div id="privacy-modal-box">
+      <h2 id="privacy-title">إعدادات الخصوصية والكوكيز</h2>
+      <p>
+        يرجى مراجعة <a href="Datenschutz.html">سياسة الخصوصية</a> واختيار تفضيلاتك قبل تفعيل العناصر أو الموارد الاختيارية في الموقع.
+      </p>
+
+      <div class="privacy-option">
+        <input type="checkbox" id="necessary-checkbox" checked disabled />
+        <label for="necessary-checkbox">عناصر أساسية لتشغيل الصفحة</label>
+      </div>
+
+      <div class="privacy-option">
+        <input type="checkbox" id="opt-features-checkbox" />
+        <label for="opt-features-checkbox">السماح بالميزات/الروابط الاختيارية المرتبطة بالخصوصية</label>
+      </div>
+
+      <div class="privacy-actions">
+        <button type="button" class="btn-accept" onclick="PrivacyGate.acceptAll()">موافقة على الكل</button>
+        <button type="button" class="btn-save" onclick="PrivacyGate.saveCustom()">حفظ الاختيارات</button>
+        <button type="button" class="btn-reject" onclick="PrivacyGate.rejectAll()">رفض</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+<script data-privacy-src="https://example.com/optional-widget.js"></script>
