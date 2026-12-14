@@ -73,8 +73,32 @@
                                 el.setAttribute("src", targetSrc);
                             }
                         });
-
+                    /*
                     // إطلاق حدث مخصص لكي تعرف بقية سكربتاتك (الطقس/Firebase) أنه مسموح لها بالعمل الآن
+                    window.dispatchEvent(new Event("privacyConsentGranted"));
+*/
+                    // إعادة نص الطقس إلى حالة التحميل
+                    document.querySelectorAll("[data-privacy-weather]").forEach(function (el) {
+                            el.textContent = "Laden...";
+                        });
+
+                    // تفعيل أي سكربتات أو عناصر خارجية مؤجلة
+                    document
+                        .querySelectorAll("[data-privacy-src]")
+                        .forEach(function (el) {
+                            const targetSrc =
+                                el.getAttribute("data-privacy-src");
+                            if (targetSrc && !el.getAttribute("src")) {
+                                el.setAttribute("src", targetSrc);
+                            }
+                        });
+
+                    // استدعاء دالة الطقس مباشرة إذا كانت معرّفة في الصفحة
+                    if (typeof window.fetchWeather === "function") {
+                        window.fetchWeather();
+                    }
+
+                    // إطلاق الحدث لبقية السكربتات المستمعة
                     window.dispatchEvent(new Event("privacyConsentGranted"));
                 }
 
@@ -2121,7 +2145,7 @@
                 // إحداثيات مدينة برلين (خط العرض وخط الطول)
                 const berlinLat = 52.52;
                 const berlinLon = 13.405;
-
+                /*
                 // جلب البيانات من Open-Meteo مجاناً وبدون مفتاح API
                 fetch(
                     `https://api.open-meteo.com/v1/forecast?latitude=${berlinLat}&longitude=${berlinLon}&current=temperature_2m`
@@ -2137,16 +2161,52 @@
                         document.getElementById("BerlinTemp").innerText =
                             "Berlin";
                     });
+*/
+                window.fetchWeather = async function () {
+                    if (!window.__PRIVACY_ALLOWED__) return;
+
+                    const weatherEl =
+                        document.querySelector("[data-privacy-weather]") ||
+                        document.getElementById("weather-temp");
+                    if (weatherEl) weatherEl.textContent = "Laden...";
+
+                    try {
+                        // ضع هنا رابط fetch الخاص بك من Open-Meteo
+                        const res = await fetch(
+                            "https://api.open-meteo.com/v1/forecast?latitude=${berlinLat}&longitude=${berlinLon}&current=temperature_2m"
+                        );
+                        const data = await res.json();
+                        if (weatherEl && data.current_weather) {
+                            weatherEl.textContent =
+                                Math.round(data.current_weather.temperature) +
+                                "°C";
+                        }
+                    } catch (err) {
+                        if (weatherEl) weatherEl.textContent = "--°C";
+                    }
+                };
+
+                // التشغيل عند تحميل الصفحة إذا كانت الموافقة ممنوحة مسبقاً
+                document.addEventListener("DOMContentLoaded", function () {
+                    if (window.__PRIVACY_ALLOWED__) {
+                        window.fetchWeather();
+                    }
+                });
+
+                // التشغيل الفوري عند تغيير القرار من رفض إلى موافقة
+                window.addEventListener("privacyConsentGranted", function () {
+                    window.fetchWeather();
+                });
             }
 
             // تشغيل الدالة عند تحميل الصفحة إذا كانت الموافقة موجودة، أو فور ضغط المستخدم على "موافقة"
             document.addEventListener(
                 "DOMContentLoaded",
-                loadWeatherAndFirebase
+                loadWeatherAndFirebase()
             );
             window.addEventListener(
                 "privacyConsentGranted",
-                loadWeatherAndFirebase
+                loadWeatherAndFirebase()
             );
         </script>
 
