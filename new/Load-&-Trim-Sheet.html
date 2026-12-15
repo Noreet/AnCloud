@@ -204,7 +204,9 @@
             .btn-reset:hover {
                 background: #962d22;
             }
-
+            .oldexdata {
+              display: none;
+            }
             .warning-overweight {
                 background-color: #ffcccc !important;
                 color: #cc0000 !important;
@@ -758,8 +760,43 @@
                 </div>
             </div>
 
-            <button class="btn" onclick="loadExerciseData()">DATA 2</button>
-            <button class="btn" onclick="loadRedSampleData()">DATA 1</button>
+            <button class="btn oldexdata" onclick="loadExerciseData()">DATA 2</button>
+            <button class="btn oldexdata" onclick="loadRedSampleData()">DATA 1</button>
+
+            <!-- صندوق التنبيهات الذكي -->
+            <div
+                id="alertBox"
+                style="
+                    display: none;
+                    background: #ffebee;
+                    border: 1px solid #c62828;
+                    color: #b71c1c;
+                    padding: 6px;
+                    border-radius: 4px;
+                    margin-top: 6px;
+                    font-size: 11px;
+                    font-weight: bold;
+                "
+            ></div>
+
+            <!-- أزرار الحالات الجديدة -->
+            <button class="btn" onclick="loadA319ShortHaul()">
+                DATA 3 (A319 Balanced)
+            </button>
+            <button class="btn" onclick="loadA321HeavyHoliday()">
+                DATA 4 (A321 Heavy)
+            </button>
+            <button class="btn" onclick="loadB738CargoMail()">
+                DATA 5 (B737 Cargo/Tr)
+            </button>
+            <button
+                class="btn"
+                style="background: #8e44ad"
+                onclick="loadOverweightAlertCase()"
+            >
+                DATA 6 (Overweight Test)
+            </button>
+
             <button class="btn btn-reset" onclick="clearAll()">
                 CLEAR FIELDSET
             </button>
@@ -948,6 +985,36 @@
                 setVal("lmc_minus_tot", lmcMinus);
                 const totalLmc = lmcPlus - lmcMinus + val("tof_adj");
                 setVal("total_lmc", totalLmc);
+
+                // تحديث صندوق التنبيهات الذكي في لوحة التحكم
+                const alerts = [];
+                if (actualZfw > mzfw)
+                    alerts.push(
+                        `⚠️ Exceeded MZFW by ${Math.round(actualZfw - mzfw)} kg`
+                    );
+                if (actualTow > mtow)
+                    alerts.push(
+                        `⚠️ Exceeded MTOW by ${Math.round(actualTow - mtow)} kg`
+                    );
+                if (actualLaw > mlaw)
+                    alerts.push(
+                        `⚠️ Exceeded MLAW by ${Math.round(actualLaw - mlaw)} kg`
+                    );
+                if (underload < 0)
+                    alerts.push(
+                        `🚨 Excess Load (Underload): ${Math.round(underload)} kg`
+                    );
+
+                const alertBox = document.getElementById("alertBox");
+                if (alertBox) {
+                    if (alerts.length > 0) {
+                        alertBox.style.display = "block";
+                        alertBox.innerHTML = alerts.join("<br>");
+                    } else {
+                        alertBox.style.display = "none";
+                        alertBox.innerHTML = "";
+                    }
+                }
             }
 
             function checkLimit(id, actual, max, isUnderload = false) {
@@ -1030,6 +1097,193 @@
             document.querySelectorAll("input").forEach(input => {
                 input.addEventListener("input", calculateAll);
             });
+
+            // دالة مساعدة لتصفير الحمولات والتنبيهات قبل تحميل أي حالة جديدة
+            function resetLoadsAndAlerts() {
+                const idsToZero = [
+                    "tr_1",
+                    "tr_4",
+                    "tr_5",
+                    "tr_0",
+                    "b_1",
+                    "b_4",
+                    "b_5",
+                    "b_0",
+                    "c_1",
+                    "c_4",
+                    "c_5",
+                    "c_0",
+                    "m_1",
+                    "m_4",
+                    "m_5",
+                    "m_0",
+                    "tof_adj"
+                ];
+                idsToZero.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = 0;
+                });
+                document
+                    .querySelectorAll(".lmc-plus, .lmc-minus")
+                    .forEach(el => (el.value = ""));
+                document.getElementById("si_notes").value = "";
+            }
+
+            // الحالة 3: رحلة إقليمية قصيرة متوازنة (Airbus A319-100)
+            // حمولة خفيفة ومتوازنة تماماً مع هامش أمان كبير
+            function loadA319ShortHaul() {
+                resetLoadsAndAlerts();
+                document.getElementById("flight").value = "LH 1944";
+                document.getElementById("flight_day").value = "15";
+                document.getElementById("reg").value = "DAIBG"; // A319
+                document.getElementById("version").value = "C24M114";
+                document.getElementById("crew").value = "2/3";
+                document.getElementById("full_date").value = "15 DEC 2026";
+                document.getElementById("notes").value =
+                    "MUC - ZRH | A319-100 | Normal Balanced Load";
+
+                document.getElementById("dow").value = 39800;
+                document.getElementById("tof").value = 4200;
+                document.getElementById("mzfw").value = 54500;
+                document.getElementById("mtow").value = 64000;
+                document.getElementById("mlaw").value = 61000;
+                document.getElementById("trip_fuel").value = 1450;
+
+                document.getElementById("dest1").value = "ZRH";
+                document.getElementById("pax_c").value = 18;
+                document.getElementById("pax_m").value = 72;
+                document.getElementById("inf1").value = 2;
+                document.getElementById("bag_pcs").value = "54 Pcs";
+
+                // توزيع متوازن على الحجرات 1 و 4 و 5
+                document.getElementById("b_1").value = 360;
+                document.getElementById("b_4").value = 300;
+                document.getElementById("b_5").value = 150;
+                document.getElementById("c_1").value = 220;
+                document.getElementById("m_4").value = 85;
+
+                document.getElementById("si_notes").value =
+                    "A319 STANDARD OPS - ALL WEIGHTS WITHIN LIMITS";
+                calculateAll();
+            }
+
+            // الحالة 4: رحلة سياحية ممتلئة بالكامل (Airbus A321-200)
+            // حمولة ركاب وحقائب عالية جداً تقترب من الحد الأقصى MTOW و MZFW
+            function loadA321HeavyHoliday() {
+                resetLoadsAndAlerts();
+                document.getElementById("flight").value = "DE 1412";
+                document.getElementById("flight_day").value = "18";
+                document.getElementById("reg").value = "DAIAZ"; // A321
+                document.getElementById("version").value = "Y215";
+                document.getElementById("crew").value = "2/5";
+                document.getElementById("full_date").value = "18 DEC 2026";
+                document.getElementById("notes").value =
+                    "FRA - LPA | A321-200 | High Density Holiday Flight";
+
+                document.getElementById("dow").value = 48500;
+                document.getElementById("tof").value = 14800;
+                document.getElementById("mzfw").value = 73800;
+                document.getElementById("mtow").value = 89000;
+                document.getElementById("mlaw").value = 77800;
+                document.getElementById("trip_fuel").value = 11900;
+
+                document.getElementById("dest1").value = "LPA";
+                document.getElementById("pax_c").value = 0;
+                document.getElementById("pax_m").value = 208;
+                document.getElementById("inf1").value = 6;
+                document.getElementById("bag_pcs").value = "195 Pcs";
+
+                // حقائب ثقيلة موزعة على كافة الحجرات المتاحة
+                document.getElementById("b_1").value = 1150;
+                document.getElementById("b_4").value = 1200;
+                document.getElementById("b_5").value = 575;
+                document.getElementById("c_1").value = 600;
+                document.getElementById("c_4").value = 850;
+                document.getElementById("m_5").value = 140;
+
+                document.getElementById("si_notes").value =
+                    "HEAVY FLIGHT - MONITOR UNDERLOAD CLOSELY";
+                calculateAll();
+            }
+
+            // الحالة 5: رحلة شحن وبريد كثيف + حقائب ترانزيت (Boeing 737-800)
+            // تختبر حقول Transit (Tr) والشحن (C) والبريد (M) معاً
+            function loadB738CargoMail() {
+                resetLoadsAndAlerts();
+                document.getElementById("flight").value = "TK 1724";
+                document.getElementById("flight_day").value = "20";
+                document.getElementById("reg").value = "TCJVN"; // B737-800
+                document.getElementById("version").value = "C16Y135";
+                document.getElementById("crew").value = "2/4";
+                document.getElementById("full_date").value = "20 DEC 2026";
+                document.getElementById("notes").value =
+                    "BER - IST | B737-800 | High Cargo & Transit Bags";
+
+                document.getElementById("dow").value = 41413;
+                document.getElementById("tof").value = 9800;
+                document.getElementById("mzfw").value = 62730;
+                document.getElementById("mtow").value = 79015;
+                document.getElementById("mlaw").value = 66360;
+                document.getElementById("trip_fuel").value = 7200;
+
+                document.getElementById("dest1").value = "IST";
+                document.getElementById("pax_c").value = 14;
+                document.getElementById("pax_m").value = 122;
+                document.getElementById("inf1").value = 3;
+                document.getElementById("bag_pcs").value = "110 Pcs + Tr";
+
+                // استخدام حقول الترانزيت والشحن والبريد
+                document.getElementById("tr_1").value = 240;
+                document.getElementById("tr_4").value = 180;
+                document.getElementById("b_1").value = 600;
+                document.getElementById("b_4").value = 630;
+                document.getElementById("c_1").value = 1450;
+                document.getElementById("c_4").value = 1680;
+                document.getElementById("c_0").value = 320;
+                document.getElementById("m_4").value = 290;
+                document.getElementById("m_5").value = 110;
+
+                document.getElementById("si_notes").value =
+                    "PRIORITY DIPLOMATIC MAIL IN CPT 5 / DG IN CPT 1";
+                calculateAll();
+            }
+
+            // الحالة 6: حالة اختبار تجاوز الحدود (Airbus A320neo - Overweight Alert)
+            // رحلة قصيرة بوقود زائد (Tankering) تؤدي لتجاوز MLAW و MTOW لإظهار التنبيهات الحمراء
+            function loadOverweightAlertCase() {
+                resetLoadsAndAlerts();
+                document.getElementById("flight").value = "LH 2098";
+                document.getElementById("flight_day").value = "22";
+                document.getElementById("reg").value = "DAINA"; // A320neo
+                document.getElementById("version").value = "C32M148";
+                document.getElementById("crew").value = "2/4";
+                document.getElementById("full_date").value = "22 DEC 2026";
+                document.getElementById("notes").value =
+                    "FRA - STR | ALERT TEST: MLAW & UNDERLOAD EXCEEDED";
+
+                document.getElementById("dow").value = 44300;
+                document.getElementById("tof").value = 12500; // وقود مرتفع جداً لرحلة قصيرة
+                document.getElementById("mzfw").value = 64300;
+                document.getElementById("mtow").value = 73500;
+                document.getElementById("mlaw").value = 67400;
+                document.getElementById("trip_fuel").value = 950; // استهلاك قليل -> وزن هبوط مرتفع!
+
+                document.getElementById("dest1").value = "STR";
+                document.getElementById("pax_c").value = 28;
+                document.getElementById("pax_m").value = 142;
+                document.getElementById("inf1").value = 4;
+                document.getElementById("bag_pcs").value = "130 Pcs";
+
+                document.getElementById("b_1").value = 900;
+                document.getElementById("b_4").value = 1050;
+                document.getElementById("c_1").value = 1200;
+                document.getElementById("c_4").value = 1500;
+                document.getElementById("m_4").value = 350;
+
+                document.getElementById("si_notes").value =
+                    "WARNING: OVERWEIGHT ON LANDING (MLAW EXCEEDED)!";
+                calculateAll();
+            }
 
             window.onload = calculateAll;
         </script>
