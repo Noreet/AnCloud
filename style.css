@@ -386,7 +386,9 @@ header h2 {
     text-decoration: none;
     font-weight: 600;
 }
-
+.github i, .github a {
+  color: var(--text-muted);
+}
 /* البيانات الشخصية وبوابة كلمة المرور */
 .personal-details {
     display: grid;
