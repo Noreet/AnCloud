@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Abdullah Nasri - Integrationsingenieur</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/fontawesome.min.css" />
+
+    <!-- ملف التنسيق المعزول -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- شريط التنبيه عند رفض الموافقة -->
+    <div id="privacy-rejected-banner" role="alert">
+        <strong>Funktionen deaktiviert:</strong> Sie haben die Verwendung
+        von Cookies/Speicher und externen Diensten abgelehnt. Daher sind die
+        Wetteranzeige sowie das Speichern von Sprach- und
+        Theme-Einstellungen (Dark/Light Mode) deaktiviert.
+        <a href="#" onclick="PrivacyGate.openSettings(); return false;">Einstellungen ändern</a>
+        |
+        <a href="new/datenschutz.html">Datenschutzerklärung</a>
+    </div>
+
+    <!-- نافذة طلب الموافقة باللغة الألمانية -->
+    <div id="privacy-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+        <div id="privacy-modal-box">
+            <h2 id="privacy-title">Datenschutz- &amp; Cookie-Einstellungen</h2>
+            <p>
+                Diese Website nutzt lokalen Speicher (Local Storage) sowie
+                ausgewählte externe Dienste. Diese sind erforderlich, um
+                Ihre <strong>Spracheinstellungen (DE/EN/عربي)</strong>, Ihr
+                gewähltes <strong>Farbschema (Dark/Light Mode)</strong> sowie die
+                <strong>aktuelle Wetteranzeige</strong> und technische
+                Projektfunktionen bereitzustellen. Weitere Informationen
+                finden Sie in unserer <a href="new/datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+
+            <div class="privacy-option">
+                <input type="checkbox" id="necessary-checkbox" checked disabled />
+                <label for="necessary-checkbox">
+                    <strong>Technisch erforderlich:</strong> Grundlegende
+                    Bereitstellung der Seite (Hosting über GitHub Pages).
+                </label>
+            </div>
+
+            <div class="privacy-option">
+                <input type="checkbox" id="opt-features-checkbox" />
+                <label for="opt-features-checkbox">
+                    <strong>Komfort &amp; externe Dienste:</strong>
+                    Speicherung von Sprache &amp; Theme (Dark/Light Mode)
+                    sowie Laden der Wetteranzeige und Datenbank-Anbindung.
+                </label>
+            </div>
+
+            <div class="privacy-actions">
+                <button type="button" class="btn-accept" onclick="PrivacyGate.acceptAll()">Alle akzeptieren</button>
+                <button type="button" class="btn-save" onclick="PrivacyGate.saveCustom()">Auswahl speichern</button>
+                <button type="button" class="btn-reject" onclick="PrivacyGate.rejectAll()">Ablehnen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط تقدم القراءة -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav_about">Über mich</a></li>
+                <li><a href="#experience" data-i18n="nav_exp">Werdegang</a></li>
+                <li><a href="#education" data-i18n="nav_edu">Ausbildung</a></li>
+                <li><a href="#languages" data-i18n="nav_lang">Sprachen</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <!-- Pages Dropdown -->
+                <div class="custom-dropdown" id="pagesDropdown">
+                    <button class="dropdown-toggle" onclick="toggleDropdown('pagesDropdown', event)">
+                        <span>projects</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <i class="fa-solid fa-lock"></i>
+                        <i class="fa-solid fa-lock-open" style="display: none"></i>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-pages">
+                        <a href="new/3-letter-code.html" class="dropdown-item" target="_blank">3 letter code (57% ▰▰▰▱)</a>
+                        <a href="new/Load-&-Trim-Sheet.html" class="dropdown-item" target="_blank">Load &amp; Trim Sheet (32% ▰▰▰▱)</a>
+                    </div>
+                </div>
+
+                <!-- قائمة اللغات -->
+                <div class="custom-dropdown" id="langDropdown">
+                    <button class="dropdown-toggle" onclick="toggleDropdown('langDropdown', event)">
+                        <span id="currentLangText">DE</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" onclick="setLanguage('de'); closeAllDropdowns();">DE</div>
+                        <div class="dropdown-item" onclick="setLanguage('en'); closeAllDropdowns();">EN</div>
+                        <div class="dropdown-item" onclick="setLanguage('ar'); closeAllDropdowns();">عربي</div>
+                    </div>
+                </div>
+
+                <!-- قائمة الثيمات -->
+                <div class="custom-dropdown" id="themeDropdown">
+                    <button class="dropdown-toggle" onclick="toggleDropdown('themeDropdown', event)">
+                        <span id="currentThemeText"><i class="fas fa-moon"></i></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" onclick="changeTheme('light'); closeAllDropdowns();">
+                            <i class="fas fa-sun"></i> Light
+                        </div>
+                        <div class="dropdown-item" onclick="changeTheme('dark'); closeAllDropdowns();">
+                            <i class="fas fa-moon"></i> Dark
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الساعة (برلين) -->
+                <div class="widget-item" title="Berlin Uhrzeit">
+                    <i class="fas fa-clock"></i>
+                    <span id="BerlinClock">--:--</span>
+                </div>
+
+                <!-- الطقس (برلين) -->
+                <div class="widget-item" title="Berlin Wetter">
+                    <i class="fas fa-cloud-sun" id="weatherIcon"></i>
+                    <span id="BerlinTemp" data-privacy-weather>--°C</span>
+                </div>
+
+                <button class="icon-btn" onclick="window.print()" style="padding: 5px 8px;" title="Drucken / PDF">
+                    <i class="fas fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <img src="new/Karrieretag-161025.jpg" alt="Abdullah Nasri" class="profile-img" onerror="this.src = 'new/150.png'" />
+            <h1 data-i18n="name">Abdullah Nasri</h1>
+            <h2 data-i18n="role">Integrationsingenieur</h2>
+        </header>
+
+        <div class="contact-section">
+            <div class="contact-item" id="address-item" style="display: none">
+                <i class="fas fa-home"></i> <span id="address_val"></span>
+            </div>
+            <div class="contact-item" id="phone-item" style="display: none">
+                <i class="fas fa-phone"></i> <span dir="ltr" id="phone_val"></span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> nasri.abdullah1@outlook.com
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <a href="https://linkedin.com/in/abdullah-nasri" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+
+        <!-- صندوق طلب كلمة المرور -->
+        <div class="personal-details" id="password-gate">
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
+            <div style="grid-column: 1 / -1; text-align: center; padding: 15px; position: relative;">
+                <div class="tooltip-container" style="display: inline-block; position: relative; margin-bottom: 10px;">
+                    <i class="fa-solid fa-circle-info" tabindex="0" style="cursor: pointer"></i>
+                    <i class="fa-solid fa-unlock"></i>
+                    <p class="personal-details-info" data-i18n="gate_msg">
+                        Die persönlichen Angaben und Projektlinks in der
+                        Navigationsleiste sind passwortgeschützt. Bitte
+                        kontaktieren Sie mich, wenn Sie den Zugriff darauf
+                        freischalten möchten, oder verwenden Sie das
+                        Passwort, das Ihnen zusammen mit dem
+                        Bewerbungsschreiben zugesandt wurde.
+                    </p>
+                </div>
+
+                <input
+                    type="password"
+                    id="db-password"
+                    data-i18n-placeholder="gate_placeholder"
+                    placeholder="Passwort"
+                    class="password-input"
+                />
+                <button onclick="showDetails()" class="password-btn" data-i18n="gate_btn">
+                    Anzeigen
+                </button>
+                <p id="error-msg" style="color: var(--secondary-color); margin-top: 10px; display: none;" data-i18n="gate_error">
+                    Falsches Passwort!
+                </p>
+            </div>
+        </div>
+
+        <!-- عرض البيانات الشخصية (مخفي افتراضياً) -->
+        <div class="personal-details" id="personal-info-display" style="display: none">
+            <h3 data-i18n="personal_title">Persönliche Angaben</h3>
+            <div><strong data-i18n="dob_label">Geburtsdatum:</strong> <span id="dob_val"></span></div>
+            <div><strong data-i18n="pob_label">Geburtsort:</strong> <span id="pob_val"></span></div>
+            <div><strong data-i18n="marital_label">Familienstand:</strong> <span id="marital_val"></span></div>
+            <div><strong data-i18n="nat_label">Staatsangehörigkeit:</strong> <span id="nat_val"></span></div>
+            <div><strong data-i18n="height_label">Größe:</strong> <span id="height_val"></span></div>
+            <div><strong data-i18n="license_label">Führerschein:</strong> <span id="license_val"></span></div>
+        </div>
+
+        <!-- نبذة عني والمهارات -->
+        <section id="about">
+            <h2 data-i18n="sec_about">Über mich &amp; Kompetenzen</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h4 data-i18n="skill1_title">Über mich</h4>
+                    <p data-i18n="skill1_desc">
+                        Ich bin ein engagierter und lösungsorientierter Profi, der schnell neue Konzepte erfasst, hoch motiviert und begeistert ist. Ich bin stets höflich, hilfsbereit und zielorientiert. Ich arbeite selbstständig und zuverlässig und habe einen starken Wissensdurst sowie Ausdauer.
+                    </p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill2_title">Berufliche Kompetenzen</h4>
+                    <p data-i18n="skill2_desc">
+                        Bei der plista GmbH habe ich Widgets entwickelt, APIs integriert und eng mit Teams zusammengearbeitet, um digitale Werbe- und Content-Empfehlungslösungen für internationale Kunden zu realisieren. Meine Erfahrung mit Webtechnologien, API-Integration, JavaScript, TypeScript, Angular, Node.js und relationalen Datenbanken bildet eine solide Basis für den Aufbau skalierbarer Systeme.
+                    </p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill3_title">Technische Fachkenntnisse</h4>
+                    <p data-i18n="skill3_desc">
+                        Physiker und Fachinformatiker für Anwendungsentwicklung, Fünf Jahre Erfahrung in der Softwareentwicklung.<br />
+                        <strong>Technische Kenntnisse:</strong> Angular Material UI-Komponentenbibliothek, NgRx, MS Visual Studio Code, MySQL Server, Postman, GitLab, Docker, Linux, JavaScript, PHP.<br />
+                        <strong>EDV-Kenntnisse:</strong> Docker, JIRA
+                    </p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill4_title">Soziale und organisatorische Fähigkeiten</h4>
+                    <p data-i18n="skill4_desc">
+                        Ich verfüge über ein tiefgehendes Verständnis für multikulturelle Arbeitsplätze. Organisation logistischer Abläufe. Effizientes Zeitmanagement.
+                    </p>
+                </div>
+                <div class="skill-box">
+                    <h4 data-i18n="skill5_title">Persönliche Werte &amp; Arbeitsweise</h4>
+                    <p data-i18n="skill5_desc">
+                        Ich lege großen Wert auf Respekt, Vertrauen, Wertschätzung und Zuverlässigkeit. Mein Arbeitsstil ist geprägt von Selbstständigkeit, Lösungsorientierung, Wissensbegierde und Durchhaltevermögen.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المسار المهني -->
+        <section id="experience">
+            <h2 data-i18n="sec_exp">Beruflicher Werdegang</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-i18n="exp1_date">2023 – heute</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp1_company">Verschiedene Unternehmen, Berlin</h3>
+                    <p data-i18n="exp1_role">Berufliche Orientierung</p>
+                    <ul data-i18n="exp1_list">
+                        <li>Weiterbildung zum Flugzeugabfertigung - TÜV Rheinland Akademie</li>
+                        <li>Selbstgesteuertes Lernen im Bereich IT-Support und Systemintegration</li>
+                        <li>Aktivitäten zur Bewerbung</li>
+                        <li>Coaching für Bewerbungen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2018 – 2022</div>
+                <div class="timeline-content">
+                    <h3>plista GmbH, Berlin</h3>
+                    <p data-i18n="exp2_role">Junior Integrationsingenieur (VZ)</p>
+                    <ul data-i18n="exp2_list">
+                        <li>Erstellung und Anpassung von Widgets mit TypeScript, Angular, SQL, HTML, CSS und JavaScript innerhalb der Websites unserer Kunden</li>
+                        <li>Technische Unterstützung für Publisher, inklusive Beratung und Fehlersuche bei der Widget-Integration</li>
+                        <li>Enge Zusammenarbeit mit Technik-Account-Managern und Publisher Support mithilfe von Jira, um eine erfolgreiche Integration auf internationalen Märkten sicherzustellen</li>
+                        <li>Teilnahme an Nebenprojekten mit Fokus auf Angular, Frontend- und Backend-Entwicklung, API-Integration, Docker, PHP, SQL und weitere Technologien</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2014 – 2015</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp3_company">Universität Damaskus, Damaskus</h3>
+                    <p data-i18n="exp3_role">Physiklaborant</p>
+                    <ul data-i18n="exp3_list">
+                        <li>Entwerfen und Durchführung von Experimenten zur Überprüfung von Hypothesen und zur Gewinnung von Erkenntnissen</li>
+                        <li>Systematisches Sammeln, Analysieren und Interpretieren von Daten, um fundierte Schlussfolgerungen zu ziehen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2007 – 2014</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="exp4_company">Verschiedene Unternehmen, Damaskus</h3>
+                    <p data-i18n="exp4_role">Berufliche Tätigkeiten und ehrenamtliches Engagement während des Studiums</p>
+                    <ul data-i18n="exp4_list">
+                        <li>Tischler und Elektrohelfer</li>
+                        <li>Bürotätigkeiten</li>
+                        <li>Lagertätigkeiten im Automobilhandel</li>
+                        <li>Assistent eines Hemden-Schneiders</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- التعليم -->
+        <section id="education">
+            <h2 data-i18n="sec_edu">Aus-/Weiterbildung</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-date">10/2026 – 01/2027</div>
+                <div class="timeline-content">
+                    <h3>TÜV Rheinland Akademie GmbH, Berlin</h3>
+                    <p data-i18n="edu1_role">Abschluss – Weiterbildung zum Flugzeugabfertigung</p>
+                    <ul data-i18n="edu1_list">
+                        <li>Flughafenaufbau, Vorgabe IATA/ICAO</li>
+                        <li>Flottenkunde</li>
+                        <li>Zertifikat: Dangerous Goods Regulation PK H</li>
+                        <li>Zuverlässigkeitsüberprüfung gem §7 Abs. 1 NR.1 LuftSiG</li>
+                        <li>Ramp Safety, Arbeits- und Brandschutz</li>
+                        <li>Labeling</li>
+                        <li>Teilnahmebescheinigung: Erste Hilfe</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2016 – 2017</div>
+                <div class="timeline-content">
+                    <h3>DCI Digital Career Institute, Berlin</h3>
+                    <p data-i18n="edu2_role">Abschluss – Weiterbildung zum Webentwickler</p>
+                    <ul data-i18n="edu2_list">
+                        <li>Grundlagen des Web Developments (384 UE) - HTML, CSS, JavaScript, jQuery, AJAX</li>
+                        <li>Vertiefte Kenntnisse im Web Development (768 UE) - TypeScript, React, WordPress, MongoDB, MySQL</li>
+                        <li>Deutsch als Fremdsprache für Programmierer (288 UE)</li>
+                        <li>Praktikum (480 UE)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2009 – 2013</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="edu3_company">Universität Damaskus, Damaskus</h3>
+                    <p data-i18n="edu3_role">Abschluss – Bachelor's degree in Physics (73,61% Good - 2,9 GPA)</p>
+                    <ul data-i18n="edu3_list">
+                        <li>Physikalische Grundlagen — Mechanik, Elektronik, Elektromagnetismus, Thermodynamik, Optik, Molekularphysik, Quantenmechanik, Festkörperphysik</li>
+                        <li>Analytische Problemlösung und mathematische Modellierung</li>
+                        <li>Experimentelle Physik — Durchführung von Experimenten, Messungen und Datenauswertung (Rechenphysik)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2007 – 2009</div>
+                <div class="timeline-content">
+                    <h3 data-i18n="edu4_company">Alsaade-Schule, Damaskus</h3>
+                    <p data-i18n="edu4_role">Abschluss – allgemeine Hochschulreife (Abschlussnote 209/240 – 87,08% - 1,6 GPA)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- اللغات والاهتمامات -->
+        <div class="grid-2" id="languages">
+            <section>
+                <h2 data-i18n="sec_lang">Sprachen</h2>
+                <ul data-i18n="lang_list">
+                    <li><strong>Deutsch:</strong> B2 gut</li>
+                    <li><strong>Englisch:</strong> sehr gut</li>
+                    <li><strong>Arabisch:</strong> Muttersprache</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 data-i18n="sec_int">Interessen</h2>
+                <p data-i18n="int_desc">
+                    Freizeitsport (Rad fahren, Tischtennis), Die Zeitung lesen, E-Sport, Reisen, Kino
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <!-- زر الصعود للأعلى -->
+    <button id="scrollTopBtn" onclick="scrollToTop()" title="Nach oben">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <a href="new/impressum.html">Impressum</a> |
+        <a href="new/datenschutz.html">Datenschutz</a>
+    </footer>
+
+    <!-- ملف JavaScript المعزول -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

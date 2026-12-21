@@ -399,4 +399,7 @@ python3 -m http.server 8080
 - **البريد الإلكتروني:** [nasri.abdullah1@outlook.com](mailto:nasri.abdullah1@outlook.com)
 - **LinkedIn:** [linkedin.com/in/abdullah-nasri](https://linkedin.com/in/abdullah-nasri)
 - **GitHub:** [github.com/Noreet](https://github.com/Noreet)
+<<<<<<< HEAD
  
+=======
+>>>>>>> web
