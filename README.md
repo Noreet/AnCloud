@@ -26,7 +26,7 @@ The project is built with plain HTML, CSS, and JavaScript. It does not require a
 ### Live Preview
 
 - **Website:** [noreet.github.io/AnCloud](https://noreet.github.io/AnCloud/)
-- **Main page:** [main.html](https://noreet.github.io/AnCloud/main.html)
+- **Main page:** [main.html](https://noreet.github.io/AnCloud/Anmain.html)
 - **LinkedIn:** [linkedin.com/in/abdullah-nasri](https://linkedin.com/in/abdullah-nasri)
 - **GitHub:** [github.com/Noreet](https://github.com/Noreet)
 
@@ -112,7 +112,7 @@ git switch web
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080/main.html`.
+Open `http://localhost:8080/Anmain.html`.
 
 To keep the application in a static-only setup, you may open `main.html` directly in a browser. A local server is recommended for the most reliable loading behavior.
 
@@ -155,7 +155,7 @@ Das Projekt wird mit reinem HTML, CSS und JavaScript erstellt. Es benötigt kein
 ### Vorschau
 
 - **Website:** [noreet.github.io/AnCloud](https://noreet.github.io/AnCloud/)
-- **Hauptseite:** [main.html](https://noreet.github.io/AnCloud/main.html)
+- **Hauptseite:** [main.html](https://noreet.github.io/AnCloud/Anmain.html)
 - **LinkedIn:** [linkedin.com/in/abdullah-nasri](https://linkedin.com/in/abdullah-nasri)
 - **GitHub:** [github.com/Noreet](https://github.com/Noreet)
 
@@ -241,7 +241,7 @@ git switch web
 python3 -m http.server 8080
 ```
 
-Danach ist die Seite unter `http://localhost:8080/main.html` erreichbar.
+Danach ist die Seite unter `http://localhost:8080/Anmain.html` erreichbar.
 
 Für eine rein statische Einrichtung kann `main.html` direkt im Browser geöffnet werden. Für zuverlässiges Laden wird dennoch ein lokaler Webserver empfohlen.
 
@@ -284,7 +284,7 @@ AnCloud هو موقع احترافي للسيرة الذاتية ومحفظة أ
 ### المعاينة المباشرة
 
 - **الموقع:** [noreet.github.io/AnCloud](https://noreet.github.io/AnCloud/)
-- **الصفحة الرئيسية:** [main.html](https://noreet.github.io/AnCloud/main.html)
+- **الصفحة الرئيسية:** [main.html](https://noreet.github.io/AnCloud/Anmain.html)
 - **LinkedIn:** [linkedin.com/in/abdullah-nasri](https://linkedin.com/in/abdullah-nasri)
 - **GitHub:** [github.com/Noreet](https://github.com/Noreet)
 
@@ -370,9 +370,9 @@ git switch web
 python3 -m http.server 8080
 ```
 
-افتح الصفحة عبر الرابط: `http://localhost:8080/main.html`.
+افتح الصفحة عبر الرابط: `http://localhost:8080/Anmain.html`.
 
-يمكن فتح `main.html` مباشرة في المتصفح لإعداد ثابت خالص، لكن خادم ويب محلي يوفر سلوك تحميل أكثر موثوقية.
+يمكن فتح `Anmain.html` مباشرة في المتصفح لإعداد ثابت خالص، لكن خادم ويب محلي يوفر سلوك تحميل أكثر موثوقية.
 
 ### الخصوصية والبيانات
 
